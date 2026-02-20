@@ -1,3 +1,5 @@
+![Descope](https://github.com/descope/.github/assets/32936811/d904d37e-e3fa-4331-9f10-2880bb708f64)
+
 # Descope API Documentation
 
 This repository contains the source for the [Descope API Documentation](https://descope.docs.buildwithfern.com), built with [Fern](https://buildwithfern.com).

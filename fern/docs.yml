@@ -1,7 +1,15 @@
 instances:
-  - url: descope.docs.buildwithfern.com
+  - url: descope-docs.docs.buildwithfern.com
 
 title: Descope API Documentation
+
+logo:
+  dark: ./assets/logo-light.svg
+  light: ./assets/logo-dark.svg
+  href: https://www.descope.com
+  height: 28
+
+favicon: ./assets/favicon.ico
 
 tabs:
   docs:
