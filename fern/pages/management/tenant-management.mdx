@@ -1,0 +1,38 @@
+---
+title: "Tenant Management"
+description: "Learn how to create and manage tenants in Descope's multi-tenancy architecture."
+---
+
+# Tenants
+
+Descope supports a multi-tenancy architecture natively. Each project can have multiple tenants, and the end-users can belong to zero, one, or many tenants.
+
+In a multi-tenancy architecture, a single instance of a software application serves multiple customers, known as tenants. Each tenant is isolated and has its own data, configuration, user management, and functionality. This architecture is particularly beneficial for B2B applications where each customer can have multiple users. In Descope, tenants can be used in any situation in which you may need to group users together.
+
+To learn more about multi-tenancy, check out our [Multi-Tenant vs. Single-Tenant blog](https://www.descope.com/blog/post/single-tenant-vs-multi-tenant).
+
+## Managing Tenants
+
+Descope admins can create, update, activate, and disable tenants either manually on the [Tenants page](https://app.descope.com/tenants) of the Descope Console, or using the tenant management [SDKs](/management/tenant-management/sdks) and [APIs](/api/management/tenants).
+
+To manage an existing tenant in the Console, click the three-dot menu in the tenant's row. From there, you can edit tenant details, activate or disable the tenant, or delete it.
+
+### Tenant Admins
+
+Users assigned to the [Tenant Admin role](/authorization/role-based-access-control#tenant-admin-role) for a specific tenant inherit the required permissions to manage [SSO](/management/tenant-management/sso) and Users for the tenant, and [impersonate users](/deployment/user-impersonation) associated with the tenant.
+
+### Custom Tenant Attributes
+
+Descope allows you to create custom attributes that can store further details about your tenants. You can manage custom attributes from the [Custom Attributes tab](https://app.descope.com/tenants/attributes) of the Tenants page of the Descope Console.
+
+Custom attributes can be of type "text", "numeric", "boolean", "single select", "multi select", or "date". You can utilize the "multi select" type as an array.
+
+Custom attributes can be used to store any data you want for the tenant. For example, this data could be a tenant's paid tier, geographical location, etc. You can later utilize these attributes within [custom claims](/security-best-practices/custom-claims) or load them for a tenant and display them within your application.
+
+### SSO Settings
+
+Any [Project-Level SSO Settings](/auth-methods/sso/settings) (like redirect URLs, mandatory user attributes, SSO Setup Suite configurations, etc) will apply to all tenants in your project. For SSO configuration with the tenant's external IdP, refer to our [Tenant SSO doc](/management/tenant-management/sso).
+
+## Widgets
+
+You can use Widgets to delegate tenant management actions to your [Tenant Admins](/management/tenant-management#tenant-admins). Widgets are client-side components that you can embed in your website using our SDKs. To learn more about delegating management using Widgets, refer to our [Admin Widgets doc](/widgets/admins).

@@ -1,0 +1,78 @@
+---
+title: "Migration to Descope"
+description: "Learn how to migrate users and data to Descope from another authentication provider or custom setup."
+---
+
+# Migration to Descope
+
+Migrating to Descope from another authentication provider or custom setup is a structured process, designed to allow you to retain security, functionality, and ease of use. This guide covers migration options, supported third-party services, and password migration methods. Follow these steps to ensure a seamless transition to Descope.
+
+## Migration Approaches
+
+There are two primary ways to migrate users and data to Descope, depending on your current setup and requirements:
+
+- Hybrid Migration: Keep your current provider but integrate Descope as your primary authentication service, maintaining sync between both systems. This approach can provide a smooth transition while gradually introducing Descope to your setup.
+- Full Migration: Transition entirely from your current provider to Descope, moving all user data and roles without needing to sync back.
+
+Each of these migration options is discussed in detail within our individual guides.
+
+### Supported Protocols
+
+Descope supports various hashing protocols to ensure smooth migration of passwords and minimal disruption for users. These protocols include:
+
+1. MD5 (for legacy compatibility)
+2. PHPass
+3. PBKDF2
+4. Firebase
+5. Django
+6. Argon2
+7. Bcrypt
+
+For custom password hashes, explore how Descope's User Management API can handle additional data types and protocols.
+
+## Migration Steps
+
+### 1. Prepare User Data
+
+- Verify data accessibility to ensure smooth import using Descope's [User Management API](/api/management/users).
+- Export data, ensuring you have all necessary fields such as unique identifiers (Login IDs), emails, names, and passwords.
+
+### 2. Create Users in Descope
+
+- Use Descope's Create User API or Batch Create User API to import your user data. This will create user records in Descope, including role assignments, attributes, and organization mappings as needed.
+
+### 3. Import Passwords
+
+- Descope supports various hashing algorithms, so users can log in with their existing passwords without needing a reset. For unsupported formats, consider a password reset flow or handle it via API updates.
+
+### 4. Handle Social Logins and External Identity Providers
+
+- For accounts with social logins (e.g., Google, Facebook), the migration will handle login IDs. Descope will link these IDs without needing further imports.
+
+## Schedule Your Migration
+
+Plan the migration during off-peak hours to minimize disruptions. For active user bases, you may consider disabling new signups temporarily or implementing real-time syncing for any new signups that occur during the migration.
+
+### Auth0
+
+[Learn how to migrate your Auth0 users, organizations, permissions, and roles to Descope](/migration/auth0)
+
+### AWS Cognito
+
+[Learn how to migrate your Cognito user groups and custom attributes to Descope](/migration/cognito)
+
+### Firebase
+
+[Learn how to migrate your Firebase users to Descope](/migration/firebase)
+
+### Ping
+
+[Learn how to migrate your Ping users, environments, permissions, and roles to Descope](/migration/ping)
+
+### Keycloak
+
+[Learn how to migrate your Keycloak users, realms, and identity providers to Descope](/migration/keycloak)
+
+### Custom Data Store
+
+[Learn how to migrate your users from a custom data store to Descope](/migration/custom)

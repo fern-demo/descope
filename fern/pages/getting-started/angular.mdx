@@ -1,0 +1,147 @@
+---
+title: "Angular Quickstart"
+description: "Learn how to integrate Descope authentication with your Angular application using the Descope Angular SDK."
+---
+
+# Angular Quickstart
+
+This is a quickstart guide to help you integrate Descope with your Angular application. Follow the steps below to get started.
+
+### Install Frontend SDK
+
+Install the SDK with the following command:
+
+```bash
+npm i --save @descope/angular-sdk
+```
+
+Then, add Descope type definitions to your `tsconfig.ts`:
+
+```json
+"compilerOptions": {
+  "typeRoots": ["./node_modules/@descope"],
+  // ... other options
+}
+```
+
+### Import and Wrap Application with Descope Angular SDK
+
+Start by importing Descope then add the Angular SDK to your application. You will need your Project ID from [Project Settings](https://app.descope.com/settings/project) in the Descope Console.
+
+You can also add the optional `baseUrl` parameter if you're utilizing a custom domain within your Descope project (e.g., `https://auth.company.com`).
+
+```typescript
+// app.module.ts
+import { NgModule, APP_INITIALIZER} from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { DescopeAuthModule, DescopeAuthService, descopeInterceptor } from '@descope/angular-sdk';
+import { AppComponent } from './app.component';
+import {
+	HttpClientModule,
+	provideHttpClient,
+	withInterceptors
+} from '@angular/common/http';
+import { zip } from 'rxjs';
+
+export function initializeApp(authService: DescopeAuthService) {
+	return () => zip([authService.refreshSession(), authService.refreshUser()]);
+}
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    DescopeAuthModule.forRoot({
+      projectId: 'YOUR_PROJECT_ID'
+    })
+  ],
+  providers: [
+    {
+        provide: APP_INITIALIZER,
+        useFactory: initializeApp,
+        deps: [DescopeAuthService],
+        multi: true
+      },
+      provideHttpClient(withInterceptors([descopeInterceptor]))
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
+### Import Descope Functions and Add Flows Component
+
+To trigger the Descope Flow, you will need to add this component in your Angular template. The screens you've customized in your Flow will appear here. You can also customize the component with the following:
+
+- `onSuccess` and `onError`: functions that execute when authentication succeeds or fails
+- `flowId`: ID of the flow you wish to use
+
+For the full list of component customization options, refer to our [Descope Components Doc.](/sdks/descope-components)
+
+```html
+<!-- app.component.html -->
+<div style="max-width: 1000px; margin: 0 auto; place-items: center;">
+    <descope
+        flowId="sign-up-or-in"
+        (success)="onSuccess($event)"
+        (error)="onError($event)"
+    ></descope>
+</div>
+```
+
+### Utilize the Angular SDK Hooks and Functions
+
+Descope provides many different hooks to check if the user is authenticated, session is loading etc. You can use these to customize the user experience:
+
+- `logout()`: Logs out the currently authenticated user.
+- `user`: Returns information about the currently authenticated user.
+- `isAuthenticated`: Boolean for the authentication state of the current user session.
+
+```typescript
+// app.component.ts
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { DescopeAuthService } from '@descope/angular-sdk';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html'
+})
+export class AppComponent implements OnInit {
+  isAuthenticated: boolean = false;
+  token: string = "";
+  constructor(
+    private router: Router,
+    private authService: DescopeAuthService
+  ) {}
+
+  ngOnInit() {
+    this.authService.session$.subscribe((session) => {
+      this.isAuthenticated = session.isAuthenticated;
+    });
+    this.authService.user$.subscribe((descopeUser) => {
+      if (descopeUser.user) {
+        this.userName = descopeUser.user.name ?? '';
+      }
+    });
+  }
+
+  logout() {
+    this.authService.descopeSdk.logout();
+  }
+}
+```
+
+---
+
+## Checkpoint
+
+Your application is now integrated with Descope. Please test with sign-up or sign-in use case.
+
+## Customize
+
+Now that you have the end-to-end application working, you can choose to configure and personalize many different areas of Descope, including your brand, style, custom user authentication journeys, etc. We recommend starting with customizing your user-facing screens, such as signup and login.
+
+[Customize your Flows](/flows)

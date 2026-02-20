@@ -1,0 +1,101 @@
+---
+title: "User Management"
+description: "Learn how to implement user management and authorization for your app with Descope."
+---
+
+# User Management
+
+If you want to view the SDK documentation for User Management, click [here](/management/user-management/sdks).
+
+## User Identity
+
+For each user created in your project, Descope assigns a unique identifier (`userId`) to the user. You cannot set or change the `userId` within the Descope UI, your application, or any API call.
+
+Descope also stores an array of login IDs, which are used as the login identifier parameter for all user authentication and update actions. Login IDs can be an email, phone, or username, and must be unique across all users in the project.
+
+The user object also includes additional attributes (which do not have to be unique across users) such as email, phone, name, and [custom attributes](/management/user-management#custom-user-attributes). Users can have defined access to [federated apps](/identity-federation/applications) and [tenants](/management/tenant-management), as well as [roles](/authorization/role-based-access-control) on the project and/or tenant level.
+
+<Note>
+If you're using phone numbers as a login ID, make sure that the phone numbers are [formatted properly](/flows/screens/inputs/phone-numbers) before adding them, if using the Management SDK or User Management APIs.
+</Note>
+
+## User Table
+
+The [Users page](https://app.descope.com/users) in the Descope Console provides a comprehensive table view of all users in your project. This interface serves as the central hub for managing and viewing user information.
+
+### Managing Users from the Table
+
+From the user table, you can perform various actions:
+
+- Bulk actions - Perform actions on multiple users at once
+- Modify user status - Activate, disable, force logout, and delete users
+- Filter and search - Filter users by custom attributes, status, roles, or other criteria
+- Edit users - Update user information, passwords, roles, and tenant associations
+- Invite users - Invite users individually or in batches
+- View user details - Click on a user to view their complete profile and information
+
+## Custom User Attributes
+
+Descope allows you to create custom attributes that can store further details about your users. You can create custom attributes within the user's page under the [custom attributes tab](https://app.descope.com/users/attributes).
+
+Custom attributes can be of the following types:
+
+- Date - Store date values
+- Multi select - Choose multiple options from a list (utilized as an array)
+- Single select - Choose one option from a list
+- Boolean - Store true/false values
+- Numeric - Store numeric values
+- Text - Store text-based information
+
+Custom attributes can be used to store any data you want for the user. For example, this data could be a user's date of birth, location, etc. You can later utilize these attributes within [custom claims](/security-best-practices/custom-claims) or load them for a user and display them within your application.
+
+## Inviting Users
+
+Learn more about creating and customizing user invitations to your application in our [Inviting Users doc](/management/user-management/invite-users).
+
+## User Merging
+
+Descope supports the merging of user accounts. Merging accounts will be based on trusted email addresses.
+
+Within the [Authentication Methods](https://app.descope.com/settings/authentication) page of the Descope UI, Descopers can configure the Social Auth (OAuth) logins to merge with existing users. Within each of the Social Auth (OAuth) methods, Descopers can configure the merging of the users by enabling the toggle for `Merge user accounts based on returned email address from provider`.
+
+If the email address returned from the Social Auth (OAuth) provider matches an existing user, the Descope service will merge the accounts based on the user's email address.
+
+## Associating Multiple Login IDs for a User
+
+Within your application, you may have users signing up or signing in with an email authentication method but also utilizing other methods, such as SMS or Social Login. Descope allows these different auth methods to be nested into the same user by allowing multiple login IDs to be associated with the user.
+
+Storing multiple login IDs enables the user to log in with:
+
+- Social Login
+- SMS auth method
+- Email auth method
+
+All of the login IDs will be associated with the same user. The user can then log into your application using their email address or phone number as the login ID.
+
+### Using API or SDK
+
+When utilizing the API or SDK, if you want to enable this feature, you will use the options `AddToLoginIDs` and `OnMergeUseExisting`:
+
+OnMergeUseExisting:
+
+- When set to `true`, it will merge the users based on the existing user's details
+- When set to `false`, it will merge the users based on the new user's details
+
+You can also associate multiple login IDs by utilizing the create, batch create, invite, or update functions below, passing the additional login IDs parameter.
+
+If you are utilizing flows, see our [doc on linking user identities in flows](/flows/actions/multiple-login-id) which covers implementation details.
+
+## User Lifecycle
+
+Users within Descope can be in one of three states:
+
+- Invited - Users have been invited but have not yet signed in; once logged in, they become active
+- Disabled - Users cannot log into your application, but remain in the Descope project and may be reactivated
+- Active - Users can log in and interact with your application based on their assigned roles
+
+### Force Logout
+
+A Descoper can force a logout on a user, useful in situations like suspicious activity where you would want to force reauthentication.
+
+Force logout will log the user out from all devices and sessions. This can be done directly via the [Users page](https://app.descope.com/users) of the Descope console, or using our [Management SDK function](/management/user-management/sdks#logout-all-user-sessions).

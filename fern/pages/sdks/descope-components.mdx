@@ -1,0 +1,200 @@
+---
+title: "Descope Components"
+description: "Learn about Descope components including AuthProvider, Flow Component, Default Flows, and Widgets for rendering authentication UI."
+---
+
+# Descope Components
+
+Descope Components are components used to render Descope Flows and provide context in your application. This includes the UI elements and logic as defined in your project console.
+
+Before using the Descope Components, make sure to [import and initialize the relevant SDK.](/sdks/initialize-sdk)
+
+## Auth Provider
+
+The `AuthProvider` is the main component that wraps your application and provides the necessary context for the Descope SDK to work.
+
+### Base URL Configuration
+
+Here is an example of configuring the `AuthProvider` with a custom domain:
+
+```jsx
+<AuthProvider
+  projectId="your-project-id"
+  baseUrl="https://auth.yourcompany.com"
+  baseStaticUrl="https://auth.yourcompany.com/pages"
+>
+  <App />
+</AuthProvider>
+```
+
+#### baseUrl
+
+The `baseUrl` is the URL (your custom domain, if configured) where all backend/flow requests will go to from your client application. This includes authentication requests, flow interactions, and API calls to Descope services.
+
+When using a custom domain for Descope, you should set this to your custom domain URL instead of the default Descope URLs.
+
+#### baseStaticUrl
+
+The `baseStaticUrl` is specifically for the URL where the SDK will fetch static assets for flow rendering, such as CSS files, images, and other static resources. This is typically your custom domain + "/pages" (e.g., `https://auth.yourcompany.com/pages`).
+
+#### baseCdnUrl
+
+The `baseCdnUrl` is the URL of the custom CDN that you can use to host your static assets. This is used if you do not wish to use `descopecdn.com` as the default CDN.
+
+Both the `baseUrl` and `baseStaticUrl` are recommended to be set when using a custom domain, or if you're on a Private Cloud Deployment of Descope.
+
+### Cookie Configuration Options
+
+You can choose to store the session token in a cookie instead of localStorage. This is done by passing the `sessionTokenViaCookie` prop to the `AuthProvider` component.
+
+The Descope SDK will then automatically store the session token on the `DS` cookie.
+
+Use this option if session token will stay small (less than 1k). Session token can grow, especially in cases of using authorization, or adding custom claims.
+
+Here are the available cookie configuration options, in the `AuthProvider` component:
+
+| Option | Type | Description | Default |
+| --- | --- | --- | --- |
+| sameSite | `Strict`, `Lax`, `None` | Controls the cookie's same-site policy. | `Strict` |
+| secure | `boolean` | Specifies whether the cookie is sent over secure (HTTPS) connections. | `true` |
+| cookieName | `string` | Session token cookie name. Change to avoid conflicts across projects on the same domain. | `DS` |
+
+If you're managing session and refresh tokens as `httpOnly` cookies from the Descope Console (instead of letting the SDK set them client-side), you'll need to configure your custom cookie names in the End action of your flow.
+
+Here is an example of setting both `sameSite`, `secure` and `cookieName` explicitly:
+
+```jsx
+<AuthProvider
+  projectId="your-project-id"
+  sessionTokenViaCookie={{ sameSite: 'None', secure: true, cookieName: 'sessionToken' }}
+  baseUrl="https://auth.app.example.com"
+  baseStaticUrl="https://auth.app.example.com/pages"
+>
+  <App />
+</AuthProvider>
+```
+
+### Example Configuration of AuthProvider
+
+```jsx
+import { AuthProvider } from '@descope/react-sdk';
+
+const AppRoot = () => {
+	return (
+        <AuthProvider
+            projectId="my-project-id"
+            sessionTokenViaCookie
+            baseUrl="https://auth.app.example.com"
+            baseStaticUrl="https://auth.app.example.com/pages"
+        >
+		<App />
+		</AuthProvider>
+	);
+};
+```
+
+Now, whenever you call `fetch()`, the cookie will automatically be sent with the request. Descope backend SDKs also support extracting the token from the DS cookie.
+
+The session token cookie, by default, is set as a `Secure` cookie and therefore will only be sent over HTTPS connections. In addition, some browsers (e.g. Safari) may not store `Secure` cookie if the hosted page is running on an HTTP protocol.
+
+## Descope Flow Component
+
+Customize the Descope Flow Component by passing in the following props:
+
+`autoFocus`: autoFocus can be true, false or "skipFirstScreen". Default is true.
+
+- `"skipFirstScreen"`: automatically focus on the first input of each screen, except first screen
+- `false`: do not automatically focus on screen's inputs
+- `true`: automatically focus on the first input of each screen
+
+```jsx
+import { Descope } from '@descope/react-sdk'
+
+const App = () => {
+    return (
+        <Descope
+            flowId="my-flow-id"
+            // theme="dark"
+            // styleId=<Style ID>
+            // debug={true}
+            // locale="en"
+            // redirectUrl=<redirectUrl>
+            // redirectAfterSuccess="/"
+            // redirectAfterError="/error-page"
+            // autoFocus="skipFirstScreen"
+            // errorTransformer={errorTransformer}
+        />
+    )
+}
+```
+
+### Triggered Events
+
+- `onError`: Function that executes with authentication fails.
+- `onSuccess`: Function that executes when authentication succeeds. User information is returned and accessible with `e.detail.user`.
+- `onReady`: onReady is an event that is triggered when the flow is ready to be displayed. It's useful for showing a loading indication before the page is ready.
+- `dismissScreenErrorOnInput`: when used, the general error message that appears on screen on user input will be cleared once the form is being re-edited. The value should be set to true.
+
+```jsx
+import { Descope } from '@descope/react-sdk'
+
+const App = () => {
+    return (
+        <Descope
+            flowId="my-flow-id"
+            onReady={() => {
+              console.log('Flow is ready');
+            }}
+            onSuccess={(e) => console.log(e.detail.user)}
+            onError={(e) => console.log('Could not log in!')}
+        />
+    )
+}
+```
+
+## Default Flows
+
+Use default flow components that render the Descope component with a predefined flow ID.
+
+```jsx
+import { SignInFlow } from '@descope/react-sdk'
+import { SignUpFlow } from '@descope/react-sdk'
+import { SignUpOrInFlow } from '@descope/react-sdk'
+
+const App = () => {
+    return (
+        <SignInFlow
+            onSuccess={(e) => console.log('Logged in!')}
+            onError={(e) => console.log('Could not logged in!')}
+        />
+    )
+}
+```
+
+## Widgets
+
+Widgets are Descope components that let you delegate operations to your customers. Whether your implementation is tenant-based or not, you can embed these components inside your application to allow your customers to perform various self-service operations.
+
+Customize the widgets by passing in the following props. These customizations can be applied to any of the available widgets:
+
+- `onReady`: onReady is an event that is triggered when the widget is ready to be displayed. It's useful for showing a loading indication before the page is ready.
+- `onLogout`: onLogout is an event that is triggered when the user logs out. It's useful for redirecting the user to the login page.
+- `widgetId`: widgetId is the ID of the widget you wish to use.
+- `theme`: theme can be "light", "dark" or "os", which auto selects a theme based on the OS theme. Default is "light"
+
+```jsx
+import { UserProfile } from '@descope/react-sdk';
+
+<UserProfile
+	widgetId="user-profile-widget"
+	theme={theme}
+    onReady={() => {
+      console.log('Widget is ready');
+    }}
+    onLogout={() => {
+      window.location.href = '/login';
+    }}
+/>
+```
+
+You can learn more about Widgets and their implementation on the [Widgets Overview doc](https://docs.descope.com/widgets).

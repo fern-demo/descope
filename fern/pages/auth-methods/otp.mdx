@@ -1,0 +1,41 @@
+---
+title: "One-time Password (OTP)"
+description: "A one-time password (OTP) is an automatically generated string sent to the user during the sign-up or sign-in process to authenticate that user."
+---
+
+# One-time Password (OTP)
+
+A one-time password (OTP) is an automatically generated string sent to the user during the sign-up or sign-in process to authenticate that user. The OTP can be sent to an email address, phone number (as a voice message), or a mobile phone (as an SMS/text message).
+
+A typical method for implementing OTP has two sets of functionality you need to program: user interaction and session verification.
+
+For a full list of customizable settings, see [OTP Settings](/auth-methods/otp/settings).
+
+## OTP with Flows
+
+This guide will walk you through integrating OTP-based authentication into your Descope Flows. One Time Passwords (OTPs) allow your users to authenticate using a code sent to their devices, either in an email, SMS, or voice message, without the need for a password.
+
+### Flow Actions
+
+When using OTP Login, you have the standard actions for most authentication methods available.
+
+- **Update User / OTP** - Will merge the OTP user to an existing user
+- **Sign In / OTP** - Signs the user in, but if the user doesn't exist it will fail.
+- **Sign Up or In / OTP** - Signs the user in, and if user doesn't exist it will automatically sign them up
+- **Sign Up / OTP** - Signs the user up, but will not work if user already exists
+
+### How to Use OTP Actions
+
+To learn more about Actions in general, you can refer to our [guide](/flows/actions) on them.
+
+Most of these actions are pretty simple, and you can drop them in your application like any other Action.
+
+This is an example of using the Sign Up or In action in a flow:
+
+### Flow Screens
+
+When using OTP, there will typically be a screen where you input your OTP code, which is included as part of the actions above. All you need to do to use OTP, is to connect the actions to a screen that has a Custom Login ID, Email, or Phone input.
+
+### Error Handling
+
+Error handling is handled like any other action. You can refer to our [Flow Error Handling](/handling-flow-errors/customizing-flow-errors) guide for more details.

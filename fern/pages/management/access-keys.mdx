@@ -1,0 +1,130 @@
+---
+title: "Access Keys"
+description: "Learn how to create and manage M2M access keys for machine-to-machine authentication in Descope."
+---
+
+# Access Keys
+
+Access keys enable machine-to-machine authentication for your application. The access keys in Descope behave similarly to users. When users sign in to your application using your application front-end, a JWT token is delivered to the browser. In contrast, for machine-to-machine communication, the machine connecting to your application presents an access key, and a JWT token is returned to the connecting machine. Your application backend can validate the session token as covered in the [session management](/authorization/session-management/session-validation) article, and handle access to resources accordingly.
+
+## Creating an Access Key
+
+Head over to the [Access Keys Tab](https://app.descope.com/accessKeys) in the Descope Console, and click on the + Access Key button in the top right corner to create a new access key.
+
+You can define the following fields:
+
+- Authorization: Tenants and/or Roles associated with the Access Key. The Tenants and Roles associations work like how they do for users.
+- Permitted IPs: If permitted IPs are defined, the access key will only be able to be exchanged for a JWT from IPs in this list of addresses.
+- Expiration: Used to calculate the key's expiry time. When you exchange the access key for a JWT, the JWT will be valid until the expiry time. You can choose from preset durations (30 days, 60 days, 90 days, 6 months, 1 year, 2 years), or create a key that does not expire automatically.
+- Description: The description for your access key
+- Name (Mandatory): The name for your access key
+
+You can also create access keys using our [Management SDK function](/management/m2m-access-keys/sdks#create-access-key).
+
+## Importing Access Keys
+
+Please contact [Descope Support](/support) to enable this feature for your project.
+
+You can batch import access keys using the import API endpoint. This is useful when you need to migrate existing access keys from another system.
+
+To import access keys, make a POST request to `/v1/mgmt/accesskey/import` with a valid management key and the access keys you want to import:
+
+```bash
+curl --url "${DESCOPE_BASE_URL}/v1/mgmt/accesskey/import" \
+  --header "Authorization: Bearer ${DESCOPE_PROJECT_ID}:${DESCOPE_MANAGEMENT_KEY}" \
+  --header "content-type: application/json" \
+  --data '{
+    "keys": [
+      {
+        "name": "My Key",
+        "cleartext": "secretsecretsecret"
+      }
+    ]
+  }'
+```
+
+### Import Requirements
+
+- Additional fields: Apart from `cleartext`, each key object in the request supports the same additional fields as the regular [/accesskey/create API](/api/management/access-keys/create-access-key)
+- No duplicates: Each cleartext value must be unique within your project
+- Cleartext value: Must be at least 16 characters long
+
+Example Response:
+
+```json
+{
+  "keys": [
+    {
+      "id": "K2xiyI1S9jrOGRpp2h36KgIontcK",
+      "name": "My Key",
+      "roleNames": [],
+      "keyTenants": [],
+      "status": "active",
+      "createdTime": 1759926589,
+      "expireTime": 0,
+      "createdBy": "K32Q210klm4NTldDxTgzFr0nt7Zs",
+      "clientId": "UDJ4aXlJMlBWR05WMzZMb2NhbFRlcnJhZm9ybTpLMnhpeUkxUzlqck9HUnBwMmgzNktnSW9udGNL",
+      "boundUserId": "",
+      "customClaims": {},
+      "description": "",
+      "permittedIps": []
+    }
+  ]
+}
+```
+
+Once an access key has been imported, you can exchange it for a JWT in the same way you would with a [regularly created access key](/management/access-keys#exchanging-access-keys-for-jwts). Use the imported key's cleartext value as the access key when submitting the exchange request.
+
+## Access Key Lifecycle
+
+Access keys will continue to function as long as they are active and not expired. Once the access key is expired or deactivated, it will no longer be usable. Within the UI, you can deactivate (revoke) access keys; however, the access key will remain in the Descope project and may be reactivated if you choose to reactivate them. You can also delete access keys. Once an access key is deleted, it will no longer be usable.
+
+Access keys set with the Never expiration option do not expire automatically and remain active until they are manually deactivated or deleted.
+
+## Associating Access Key to Users
+
+Access keys can be created or deleted within the Descope console. While generating the key, you need to provide the name, expiration, tenants, and roles associated with it. You can also set the user of the access key with the management SDK or via the user access key management [widget](/widgets/admins#access-key-management-widget). The rest of the options to edit, delete, or deactivate are provided within the UI.
+
+## Exchanging Access Keys for JWTs
+
+If you would prefer to use client credentials flow to exchange an access key for a JWT, we recommend using a [Federated Application](/getting-started/oidc-endpoints#client-credentials-flow) with your access key as a client secret.
+
+If you are using Node, Python, Go, or Java SDKs, you can use the [Exchange Access Key function](/management/m2m-access-keys/sdks#exchange-access-keys) to exchange an access key for a JWT token. This JWT token is what will be used with the rest of your application, to validate that you are authenticated.
+
+If you are not using any of the SDKs, you can also exchange your access key for a JWT using our [Exchange Key API endpoint](/api/access-keys/exchange-key).
+
+### Custom Claims
+
+When exchanging an access key for a JWT, you can include custom claims—such as a user ID—on the token. This can be done in two ways:
+
+Include custom claims in the request - Any claims added directly by the M2M client are placed inside the `nsec` claim of the JWT.
+
+Example:
+
+```json
+{
+  "exp": 1692304651,
+  "iat": 1692304051,
+  "iss": "P2RFvFexVaxxNFK6rhP0ePtaGfTK",
+  "nsec": {
+    "email": "example@email.com",
+    "name": "Joe Person"
+  }
+}
+```
+
+Use a [JWT Template](/management/jwt-templates#access-key-jwt-templates) - Claims defined in a template are inserted directly into the JWT payload. Unlike request-based claims, these do not appear under the `nsec` field, since they are preconfigured and verified through the Descope Console or management API.
+
+## Changing Authorization after Access Key Creation
+
+You can change the authorization for an access key even after it's been created. There's no need to generate a new key if you simply want to update what the key is allowed to do.
+
+This is useful when the purpose or required access level for a service changes. For example, if a key was originally created with limited permissions, you can later adjust its authorization to match updated requirements.
+
+To change the authorization for an access key:
+
+1. In the Descope Console, navigate to the [Access Keys Tab](https://app.descope.com/accessKeys)
+2. Find the Access Key you want to update
+3. Click the three-dot menu and select Edit
+4. Update the Authorization field to the desired tenants and/or roles
+5. Click Save

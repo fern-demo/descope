@@ -1,0 +1,54 @@
+---
+title: "Authentication Methods"
+description: "Descope provides a comprehensive suite of authentication methods and flows to secure your application."
+---
+
+# Authentication
+
+Descope provides a comprehensive suite of authentication methods and flows to secure your application, including:
+
+- [Device Authentication](/auth-methods/device-auth)
+- [Recovery Codes](/auth-methods/recovery-codes)
+- [Embedded Link](/auth-methods/embedded-link)
+- [nOTP (WhatsApp)](/auth-methods/notp)
+- [Security Questions](/auth-methods/security-questions)
+- [Passwords](/auth-methods/passwords)
+- [Authenticator Apps (TOTP)](/auth-methods/authenticator-apps)
+- [Passkeys](/auth-methods/passkeys)
+- [Single Sign-On (SSO)](/auth-methods/sso)
+- [Social Login (OAuth)](/auth-methods/oauth)
+- [Enchanted Link](/auth-methods/enchanted-link)
+- [Magic Link](/auth-methods/magic-link)
+- [One Time Password (OTP)](/auth-methods/otp)
+
+## Choosing the Right Authentication Method
+
+Selecting the appropriate authentication method depends on your application's security requirements and user experience goals. With Descope, you are not locked into a single authentication method. You can enable multiple methods at the same time and adjust your approach as your needs evolve.
+
+Here are some considerations to help you make the right choice:
+
+### When to Choose Passwordless Authentication
+
+- **Modern Approach:** Aligns with current security best practices and user expectations.
+- **Improved User Experience:** Streamlines the login process by removing the need to remember and manage passwords.
+- **Enhanced Security:** Eliminates password-related vulnerabilities and reduces the risk of credential-based attacks.
+
+### When to Choose Password-based Authentication
+
+- **No Email/Phone Requirement:** Supports username and password login without requiring email or phone, using a unique identifier to associate credentials.
+- **Familiar Experience:** Suitable for applications where users expect conventional authentication methods.
+
+## Understanding Auth Actions
+
+When using Descope for authentication, there are a few key actions to understand:
+
+- **Update User:** Update User allows you to enhance an existing user's authentication method, like adding a passkey or linking another login option to the same account. This doesn't create a new user but modifies the existing one to support more login methods.
+- **Sign Up or In:** Sign Up or In combines the previous two, automatically logging in the user if they already exist or signing them up if they don't. This is used to simplify your flow logic and handle both processes with one action.
+- **Sign In:** Sign In is for logging in an existing user. It fails if the user doesn't already exist in your system, making it suitable for authentication flows where the user is known.
+- **Sign Up:** Sign Up is used when creating a new user. It will fail if the user already exists. This action is typically used to onboard new users.
+
+## Using Authentication Methods in Flows
+
+<Note>
+These methods are fully compatible with both our client and backend SDKs, as well as our APIs. For more information on these, visit our [Getting Started](/getting-started) guide.
+</Note>

@@ -1,0 +1,140 @@
+---
+title: "Model Context Protocol (MCP)"
+description: "Learn how Descope integrates with MCP to provide authentication and authorization for securing MCP servers and governing access to MCP tools."
+---
+
+# Model Context Protocol (MCP) + Descope
+
+The Model Context Protocol (MCP) is an open standard that defines a secure, consistent, and interoperable way for AI models and agents to communicate with external systems (APIs, tools, files, and services).
+
+Descope integrates with MCP to provide a fully managed authentication and authorization layer for securing MCP servers and governing access to MCP tools.
+
+## About MCP
+
+MCP is the standard interface layer between AI systems and external resources.
+
+A good mental model: MCP is like USB-C for AI — a universal, plug-and-play protocol that replaces custom, one-off integrations with a consistent connection model.
+
+Instead of bespoke integrations for every AI system, MCP introduces a standardized plug-and-play model that works across:
+
+- Secure, multi-tenant environments with structured access control
+- Local and remote APIs, SaaS apps, and data services
+- Developer tools like IDEs and CLIs
+- AI agents and chat interfaces
+
+To learn more about MCP, refer to the official [MCP documentation](https://modelcontextprotocol.io/docs/getting-started/intro).
+
+## Why Use Descope with MCP
+
+Descope provides the identity and access control foundation required to deploy MCP securely at scale:
+
+### 1. OAuth 2.1 Authorization for MCP Servers
+
+- You can configure your MCP server inside Descope and declare OAuth scopes per tool
+- Descope handles authentication, user consent, scope validation, SSO, social OAuth login, and other modern auth methods
+- MCP authorization is built on OAuth 2.1
+
+### 2. Secure Token & Secret Management for MCP Tools
+
+- MCP tools retrieve credentials securely at runtime, avoiding hardcoded secrets
+- Store OAuth tokens, refresh tokens, static API keys, and external credentials using [Connections](/agentic-identity-hub/connections)
+
+### 3. Granular Access Control & Policy Enforcement
+
+Define [access policies](/agentic-identity-hub/policies) that map:
+
+- OAuth token claims to specific tool permissions and allowed scopes
+- Client or agent attributes (e.g., tags, roles, metadata)
+
+## How Descope Secures MCP Servers
+
+With Descope you can onboard clients / agents dynamically using:
+
+- [DCR](/identity-federation/inbound-apps/creating-inbound-apps#method-2-dynamic-client-registration-dcr) (Dynamic Client Registration)
+- [CIMD](/agentic-identity-hub/mcp-servers/registration-methods#client-id-metadata-documents-cimd) (Client-Initiated Metadata Discovery)
+
+## Basic Authentication and Authorization with MCP
+
+You can use Descope as the authentication and authorization layer for any MCP server, including custom implementations or frameworks like [FastMCP](https://gofastmcp.com/integrations/descope), by leveraging Descope's OAuth 2.1 discovery endpoint.
+
+### Python MCP SDK
+
+For Python-based MCP servers, use the [Descope Python MCP SDK](https://pypi.org/project/descope-mcp/) (`descope-mcp`) which provides:
+
+- Seamless integration with FastMCP
+- MCP spec-compliant scope validation
+- Connection token retrieval for third-party services
+- Token validation with scope and audience enforcement
+- Run custom logic on registration (e.g., assign tags like `sales-agent`, attach metadata for policy decisions).
+
+See the [Python MCP SDK documentation](/mcp/python-sdk) for installation, quick start, and complete examples.
+
+- MCP clients can be provisioned either: Manually in the Descope Console, or Automatically using CIMD or DCR (if enabled in your MCP server configuration).
+- The `.well-known` OpenID configuration published by Descope exposes all required OAuth 2.1 endpoints (authorization, token exchange, JWKs, and Dynamic Client Registration if enabled by the MCP server).
+
+You can read more about how to configure your MCP server with Descope in our [MCP Server doc](/agentic-identity-hub/mcp-servers).
+
+### Scoping with MCP Servers
+
+Scopes are not mandatory for use with your MCP server. You can define basic authentication, without authorization via scopes.
+
+MCP authorization follows [OAuth 2.1](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1), where the MCP server acts as the resource server—responsible for enforcing the permissions carried in the access token. Scopes are the standard way to express those permissions.
+
+Adding scopes to your MCP server enables:
+
+- Auditable and revocable tool permissions
+- Least-privilege enforcement across users, agents, and tenants
+- Protection of sensitive MCP tools
+- Granular tool access (e.g., read-only vs. write actions)
+
+Without scopes, access becomes all-or-nothing, making fine-grained tool authorization impossible.
+
+For granular authorization, it is recommended to define one scope per MCP tool or tool group.
+
+These scopes are issued in MCP client access tokens and let your MCP server verify which tools an AI agent or MCP client is allowed to invoke.
+
+Example tool-level scopes:
+
+- `mcp:calendar.read` → Read-only access to calendar queries
+- `mcp:calendar.write` → Permission to create or modify calendar events
+- `mcp:invoice.create` → Permission to run invoice-generation tools
+
+Scopes also require a human-friendly description when configured, which helps end users understand exactly what access an MCP client or agent is requesting.
+
+## Calling External APIs from Tools
+
+Use this pattern only when an MCP tool needs credentials to call an external API—whether OAuth tokens or API keys.
+
+If your MCP tools do not call external APIs that require authentication, you can skip this section and rely on MCP tool scopes alone.
+
+When your MCP tools do call authenticated external APIs, Descope stores those credentials securely using [Connections](/agentic-identity-hub/connections), allowing you to:
+
+- Store credentials for multiple MCP servers or external APIs in one unified token store, eliminating hardcoded secrets and custom refresh logic in your gateway or MCP server.
+- Store API keys for non-OAuth services, which can be fetched at runtime.
+- Store multiple OAuth tokens per user or tenant, each with its own scopes and automatic refresh—even for the same third-party service.
+
+Your MCP server retrieves these credentials using Descope SDKs at runtime and uses them to execute the tool's external API calls securely.
+
+## Policies for MCP Scope Authorization
+
+Descope [Access Control Policies](/agentic-identity-hub/policies) let you define which MCP clients or AI agents are allowed to request or use specific MCP server scopes (tools).
+
+Policies evaluate requests using attributes such as:
+
+- Custom claims (claims in client access token)
+- User roles/attributes (e.g. associated user roles, permissions, tenants)
+- Agent tags (e.g., `sales-agent`, `support-agent`)
+- MCP client identity (e.g., Claude, Cursor, etc.)
+
+## Example MCP Servers
+
+### Multi-Tenant Calendar MCP Server
+
+See our detailed example of building a [Calendar MCP Server with SSO and tool-level scoping](/mcp/examples/multi-tenant-calendar) that demonstrates:
+
+- Tool-level scope authorization
+- SSO authentication with Okta or Azure AD
+- Restricting access to registered MCP clients
+- This allows you to grant tool-level OAuth scopes based on who the agent/client is, what group or tag they belong to, and where they're operating.
+
+For a list of example MCP servers, please refer to our GitHub [repository](https://github.com/descope/ai/tree/main/examples).

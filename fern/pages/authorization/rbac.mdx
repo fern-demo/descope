@@ -1,0 +1,133 @@
+---
+title: "Role-Based Access Control"
+description: "Learn how to assign roles and permissions to your application's end users and configure user roles with Descope."
+---
+
+Descope allows you to assign roles and permissions to the application's end user. Users with Descope admin privileges can define roles and permissions in the [Descope console](https://app.descope.com/authorization) or using our [Management SDKs](https://docs.descope.com/authorization/role-based-access-control/with-sdks).
+
+In Descope, roles and permissions are stored as Strings and can appear at both the project and tenant levels in the user's JWT. Your application is responsible for interpreting and enforcing these values.
+
+## Preconfigured Roles and Permissions
+
+Descope projects come preconfigured with a few roles and permissions required for core admin functionalities.
+
+### Tenant Admin role
+
+You can also edit the Tenant Admin role to change its name, add or remove permissions, set it as a default role, and more. Click the menu next to the role name to access the edit options.
+
+Users assigned to the Tenant Admin role for a specific tenant have the following required permissions for administrative capabilities for the tenant:
+
+#### SSO Admin permission
+
+A user must have this permission to allow them to read and modify SSO configurations.
+
+#### User Admin permission
+
+A user must have this permission to allow them to read and modify user data.
+
+#### Impersonate permission
+
+A user must have this permission to allow them to act on behalf of another user.
+
+### SCIM role
+
+After a [SCIM Access Key](https://docs.descope.com/management/tenant-management/scim#creating-scim-access-keys) is created for a Tenant, a SCIM role will also appear in the Roles table.
+
+## Creating Roles and Permissions
+
+On the Authorization page of the Descope console, within the [RBAC tab](https://app.descope.com/authorization/rbac), you can create and manage your project-level roles and permissions.
+
+Clicking the `+ Permission` Button allows you to create a new permission. You can also click the three dots to the right of the permission to delete the permission or change its description.
+
+Clicking the `+ Role` Button allows you to create a new role, with associated permissions. You can also click the three dots to the right of the role to delete the role, change its description, or change its associated permissions.
+
+### Setting Default and Hidden Roles
+
+When creating or modifying a project or tenant-level role, you can designate it as either a default role or a hidden role.
+
+When a role is set as a default role, when new users are created, they will automatically be assigned the role.
+
+When a role is set as a hidden role, Tenant Admins will not be able to view the role in [Admin Widgets](/widgets/overview) or the [SSO Setup Suite attribute mapping](https://docs.descope.com/auth-methods/sso/sso-setup-suite#attribute-mapping-user-and-group).
+
+## Configuring User's Roles
+
+Each user that is created in your application can be assigned roles and permissions. The user can have more than one role and will include the role's associated permissions.
+
+Roles and permissions can be assigned manually in the console in the [users table](https://app.descope.com/users), assigned programmatically using the [management SDK](https://docs.descope.com/management/user-management/sdks#add-a-role-to-a-user), or can be [mapped from a SAML SSO provider](https://docs.descope.com/auth-methods/sso/saml#group-mapping).
+
+## Tenants and Roles
+
+Roles can be created and assigned on a Tenant and/or Project level. This flexibility allows you to implement different access control strategies based on your application's needs.
+
+### Project-Level Roles
+
+Project-level roles are available to all users across all tenants in your project. These roles are useful for defining global permissions that should be consistent throughout your application.
+
+### Tenant-Level Roles
+
+Tenant-level roles are specific to individual tenants and can be used to implement tenant-specific access control policies. To create a tenant-level role:
+
+1. Define the roles and permissions
+2. Select the Authorization tab on the left
+3. Select a tenant from the [Tenants Page](https://app.descope.com/tenants) of the Descope Console
+
+If you are using tenants for user management, the same user can be assigned:
+
+- A combination of project-level and tenant-level roles
+- Different roles for different tenants
+- The same role across different tenants
+
+This multi-tenant role management capability enables you to:
+
+- Provide different levels of access to the same user in different tenant contexts
+- Maintain consistent permissions across tenants when needed
+- Implement tenant-specific access control policies
+
+You can set a project-level role as a default role for a specific tenant. This means that when a new user is created for the tenant, they will automatically be assigned this project-level role.
+
+<Note>
+You can also set a project-level role as a default role for a specific tenant in the [SSO Setup Suite](https://docs.descope.com/sso/sso-setup-suite-rbac#configuration-steps).
+</Note>
+
+## JWT Example
+
+After successful end-user authentication, the roles and permissions are delivered to your application as part of the JWT token. Below is a sample JWT token that contains roles and permissions with a user logged into a tenant.
+
+```json
+{
+  "amr": [
+    "email"
+  ],
+  "drn": "DS",
+  "exp": 1692304651,
+  "iat": 1692304051,
+  "iss": "P2RFvFexVaxxNFK6rhP0ePtaGfTK",
+  "sub": "U2RG6grrbT3REKYqk5yC4SjkMqzA",
+  "tenants": {
+    "T2U7vUH1NPy4JzWHruoOVIGyzYlu": {
+      "permissions": [
+        "AppSecEngineer",
+        "Marketing",
+        "Support"
+      ],
+      "roles": [
+        "Engineering",
+        "Product Manager"
+      ]
+    },
+    "T2U7vVBqyZv6HdGtGLdnkgCbNxrC": {
+      "permissions": [
+        "AppSecEngineer",
+        "Support"
+      ],
+      "roles": [
+        "Support"
+      ]
+    }
+  }
+}
+```
+
+## Validating Roles and Permissions
+
+For examples of how to validate roles and permissions using the backend SDK, refer to our [Session Validation](/authorization/session-management) articles.

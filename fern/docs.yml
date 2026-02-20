@@ -1,0 +1,209 @@
+instances:
+  - url: descope.docs.buildwithfern.com
+
+title: Descope API Documentation
+
+tabs:
+  docs:
+    display-name: Documentation
+    icon: book-open
+  api-reference:
+    display-name: API Reference
+    icon: puzzle
+
+layout:
+  tabs-placement: header
+
+navigation:
+  - tab: docs
+    layout:
+      - section: Getting Started
+        contents:
+          - page: Welcome
+            path: ./pages/welcome.mdx
+          - page: Quickstart Guide
+            path: ./pages/getting-started/overview.mdx
+          - page: Integration Approaches
+            path: ./pages/getting-started/integration-approaches.mdx
+          - page: Terminology
+            path: ./pages/getting-started/terminology.mdx
+          - section: Framework Quickstarts
+            collapsed: true
+            contents:
+              - page: Next.js
+                path: ./pages/getting-started/nextjs.mdx
+              - page: React
+                path: ./pages/getting-started/react.mdx
+              - page: Angular
+                path: ./pages/getting-started/angular.mdx
+              - page: Vue.js
+                path: ./pages/getting-started/vuejs.mdx
+              - page: SvelteKit
+                path: ./pages/getting-started/sveltekit.mdx
+
+      - section: Authentication Methods
+        contents:
+          - page: Overview
+            path: ./pages/auth-methods/overview.mdx
+          - page: OTP (One-Time Password)
+            path: ./pages/auth-methods/otp.mdx
+          - page: Magic Link
+            path: ./pages/auth-methods/magic-link.mdx
+          - page: Enchanted Link
+            path: ./pages/auth-methods/enchanted-link.mdx
+          - page: Passkeys (WebAuthn)
+            path: ./pages/auth-methods/passkeys.mdx
+          - page: Passwords
+            path: ./pages/auth-methods/passwords.mdx
+          - page: Social Login (OAuth)
+            path: ./pages/auth-methods/oauth.mdx
+          - page: SSO (Single Sign-On)
+            path: ./pages/auth-methods/sso.mdx
+          - page: nOTP
+            path: ./pages/auth-methods/notp.mdx
+          - page: Authenticator Apps (TOTP)
+            path: ./pages/auth-methods/authenticator-apps.mdx
+          - page: Device Authentication
+            path: ./pages/auth-methods/device-auth.mdx
+          - page: Embedded Link
+            path: ./pages/auth-methods/embedded-link.mdx
+          - page: Recovery Codes
+            path: ./pages/auth-methods/recovery-codes.mdx
+          - page: Security Questions
+            path: ./pages/auth-methods/security-questions.mdx
+          - page: Multi-Factor Authentication (MFA)
+            path: ./pages/auth-methods/mfa.mdx
+
+      - section: Authorization
+        contents:
+          - page: Overview
+            path: ./pages/authorization/overview.mdx
+          - page: Role-Based Access Control
+            path: ./pages/authorization/rbac.mdx
+          - page: Relationship-Based Access Control
+            path: ./pages/authorization/rebac.mdx
+          - page: Attribute-Based Access Control
+            path: ./pages/authorization/abac.mdx
+          - page: Session Management
+            path: ./pages/authorization/session-management.mdx
+
+      - section: Flows
+        contents:
+          - page: Overview
+            path: ./pages/flows/overview.mdx
+          - page: Managing Flows
+            path: ./pages/flows/manage-flows.mdx
+          - page: Flow Library
+            path: ./pages/flows/flow-library.mdx
+          - page: Subflows
+            path: ./pages/flows/subflows.mdx
+          - page: Actions
+            path: ./pages/flows/actions.mdx
+          - page: Conditions
+            path: ./pages/flows/conditions.mdx
+          - page: Screens
+            path: ./pages/flows/screens.mdx
+          - page: Dynamic Values
+            path: ./pages/flows/dynamic-keys.mdx
+          - page: Management Flows
+            path: ./pages/flows/management-flows.mdx
+
+      - section: Widgets
+        contents:
+          - page: Overview
+            path: ./pages/widgets/overview.mdx
+
+      - section: SDKs
+        contents:
+          - page: Client SDK
+            path: ./pages/sdks/client-sdk.mdx
+          - page: Initialize SDK
+            path: ./pages/sdks/initialize-sdk.mdx
+          - page: Descope Components
+            path: ./pages/sdks/descope-components.mdx
+          - page: Mobile SDK
+            path: ./pages/sdks/mobile-sdk.mdx
+          - page: Backend SDK
+            path: ./pages/sdks/backend-sdk.mdx
+
+      - section: Agentic Identity Hub
+        contents:
+          - page: Overview
+            path: ./pages/agentic-identity-hub/overview.mdx
+          - page: MCP (Model Context Protocol)
+            path: ./pages/agentic-identity-hub/mcp.mdx
+
+      - section: Applications & Identity Federation
+        contents:
+          - page: Overview
+            path: ./pages/identity-federation/overview.mdx
+
+      - section: Connectors
+        contents:
+          - page: Overview
+            path: ./pages/connectors/overview.mdx
+
+      - section: Management
+        contents:
+          - page: Overview
+            path: ./pages/management/overview.mdx
+          - page: User Management
+            path: ./pages/management/user-management.mdx
+          - page: Tenant Management
+            path: ./pages/management/tenant-management.mdx
+          - page: Access Keys
+            path: ./pages/management/access-keys.mdx
+          - page: Project Settings
+            path: ./pages/management/project-settings.mdx
+
+      - section: Guides
+        contents:
+          - page: B2B Authentication
+            path: ./pages/guides/b2b.mdx
+          - page: SSO & SCIM Tutorials
+            path: ./pages/guides/sso-tutorials.mdx
+          - page: Fingerprinting
+            path: ./pages/guides/fingerprinting.mdx
+
+      - section: Migration
+        contents:
+          - page: Migrate to Descope
+            path: ./pages/migration/overview.mdx
+
+      - section: Deployment & Testing
+        contents:
+          - page: Deploy to Production
+            path: ./pages/deployment/overview.mdx
+          - page: Test Users
+            path: ./pages/deployment/test-users.mdx
+          - page: User Impersonation
+            path: ./pages/deployment/user-impersonation.mdx
+
+      - section: Troubleshooting
+        contents:
+          - page: Common Errors
+            path: ./pages/troubleshooting/common-errors.mdx
+
+  - tab: api-reference
+    layout:
+      - section: Authentication
+        contents:
+          - page: Authentication Guide
+            path: ./pages/authentication.mdx
+      - api: API Reference
+
+navbar-links:
+  - type: secondary
+    text: Descope Console
+    url: https://app.descope.com
+  - type: primary
+    text: Sign Up
+    url: https://app.descope.com/sign-up
+
+colors:
+  accent-primary:
+    dark: '#B08AFF'
+    light: '#5433A0'
+  background:
+    dark: '#0D0D12'
+    light: '#FFFFFF'

@@ -1,0 +1,69 @@
+---
+title: Authentication
+description: Learn how to authenticate requests to the Descope API.
+---
+
+## Overview
+
+The Descope API uses Bearer token authentication. The token format varies by endpoint category.
+
+## Client-Side Authentication
+
+For client-side authentication endpoints (sign-up, sign-in, verify), use your **Project ID** as the bearer token:
+
+```bash
+curl -X POST https://api.descope.com/v1/auth/otp/signup/email \
+  -H "Authorization: Bearer <Project ID>" \
+  -H "Content-Type: application/json" \
+  -d '{"loginId": "user@example.com"}'
+```
+
+## Authenticated User Operations
+
+For endpoints that require an authenticated user (like refreshing sessions or getting user details), combine your **Project ID** with the user's **Session JWT**:
+
+```bash
+curl -X POST https://api.descope.com/v1/auth/me \
+  -H "Authorization: Bearer <Project ID>:<Session JWT>" \
+  -H "Content-Type: application/json"
+```
+
+## Management API
+
+Management endpoints require a **Management Key**, which you can generate in the [Descope Console](https://app.descope.com):
+
+```bash
+curl -X POST https://api.descope.com/v1/mgmt/user/create \
+  -H "Authorization: Bearer <Project ID>:<Management Key>" \
+  -H "Content-Type: application/json" \
+  -d '{"loginId": "user@example.com", "email": "user@example.com"}'
+```
+
+## Access Key Exchange
+
+For server-to-server authentication using access keys:
+
+```bash
+curl -X POST https://api.descope.com/v1/auth/accesskey/exchange \
+  -H "Authorization: Bearer <Project ID>:<Access Key>" \
+  -H "Content-Type: application/json"
+```
+
+## Session Management
+
+After a successful authentication, Descope returns:
+
+- **Session JWT** - Short-lived token for authenticating API requests
+- **Refresh JWT** - Longer-lived token for obtaining new session tokens
+
+Use the refresh endpoint to get a new session token before it expires:
+
+```bash
+curl -X POST https://api.descope.com/v1/auth/refresh \
+  -H "Authorization: Bearer <Project ID>:<Refresh JWT>" \
+  -H "Content-Type: application/json"
+```
+
+## Token Validation
+
+You can validate session tokens using the `/v1/auth/validate` endpoint or by verifying the JWT locally using the public keys available at `/v1/keys/{projectId}` or `/v2/keys/{projectId}`.

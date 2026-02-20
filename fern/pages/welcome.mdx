@@ -1,0 +1,74 @@
+---
+title: Welcome to Descope
+description: Get started with the Descope authentication and user management platform.
+---
+
+## What is Descope?
+
+Descope is a passwordless authentication and user management platform that helps developers add auth to their applications with minimal code. Descope supports a wide range of authentication methods including OTP, Magic Links, Enchanted Links, OAuth, SSO, TOTP, WebAuthn/Passkeys, and more.
+
+## Base URL
+
+All API requests should be sent to:
+
+```
+https://api.descope.com
+```
+
+## Authentication
+
+The Descope API uses Bearer token authentication. Depending on the endpoint, you'll need one of the following:
+
+| Auth Type | Format | Use Case |
+| --- | --- | --- |
+| **Project ID** | `Bearer <Project ID>` | Client-side authentication endpoints |
+| **Project ID + Session JWT** | `Bearer <Project ID>:<Session JWT>` | Authenticated user operations |
+| **Project ID + Management Key** | `Bearer <Project ID>:<Management Key>` | Management API operations |
+| **Project ID + Access Key** | `Bearer <Project ID>:<Access Key>` | Server-to-server access key exchange |
+
+You can find your Project ID and generate Management Keys from the [Descope Console](https://app.descope.com).
+
+## API Categories
+
+### Authentication APIs
+
+These endpoints handle end-user authentication flows:
+
+- **OTP** - One-time password via email, SMS, or voice
+- **Magic Link** - Passwordless sign-in via email or SMS links
+- **Enchanted Link** - Cross-device magic link authentication
+- **OAuth** - Social login with providers like Google, GitHub, Apple, etc.
+- **SSO / SAML** - Enterprise single sign-on
+- **Password** - Traditional password-based authentication
+- **TOTP** - Time-based one-time passwords (authenticator apps)
+- **WebAuthn / Passkeys** - Biometric and hardware key authentication
+- **NOTP** - Number-based one-time password
+
+### Management APIs
+
+These endpoints require a Management Key and are used for administrative operations:
+
+- **Users** - Create, update, search, and delete users
+- **Tenants** - Multi-tenant management
+- **Roles & Permissions** - Access control configuration
+- **Access Keys** - API key management
+- **SSO Settings** - Configure SSO providers per tenant
+- **Flows & Themes** - Manage authentication flows and UI themes
+- **Authorization (AuthZ)** - Fine-grained authorization with relations
+- **Audit** - Search and create audit events
+- **Projects** - Export, import, and clone projects
+
+### SCIM APIs
+
+Standard SCIM 2.0 endpoints for identity provisioning and group management.
+
+## Next Steps
+
+<Cards>
+  <Card title="Authentication Guide" href="/docs/authentication" icon="lock">
+    Learn how to authenticate your API requests.
+  </Card>
+  <Card title="API Reference" href="/api-reference" icon="puzzle">
+    Explore all available endpoints.
+  </Card>
+</Cards>

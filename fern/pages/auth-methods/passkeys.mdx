@@ -1,0 +1,70 @@
+---
+title: "Passkeys (WebAuthn)"
+description: "Authenticate end users using biometrics and secure hardware keys with WebAuthn-based passkeys."
+---
+
+# Passkeys (WebAuthn)
+
+Biometrics within the context of WebAuthn lets you authenticate end users using the strong authenticators that are now often built right into devices, including biometrics (fingerprint, facial, or iris recognition) and secure hardware keys (passkeys) like those provided by Yubico, CryptoTrust, or Thedis.
+
+Try out Passkeys for yourself, at [Passkeys Guru](https://passkeys.guru/)!
+
+## Domain Specific Passkeys
+
+Descope's passkey implementation is domain-specific, which means that passkeys are tied to the domain where they were created. In scenarios where you have multiple applications on multiple different domains using the same Descope project, you can utilize the `user.webAuthn` key in a flow condition to prompt for passkeys. Descope will check whether a valid passkey has been created for the specific domain the user is on. If true, it means that a passkey has been stored for the current domain only.
+
+## Physical Keys
+
+Passkeys can also be implemented using physical security keys like YubiKeys. To learn more about YubiKey authentication, check out our blog [here](https://www.descope.com/learn/post/yubikey-authentication).
+
+## Passkeys with Flows
+
+This guide will walk you through integrating Passkey-based authentication into your Descope Flows. Passkeys offer a secure, passwordless login experience based on `FIDO2` and `WebAuthn` standards.
+
+### Flow Screens
+
+When using Passkeys, you can use the Passkey component to enable them in your Flow screens. There is also the Biometrics action, which also operates according to the `WebAuthn` standards, but enforces the use of biometrics to login specifically.
+
+#### Passkey Autofill
+
+Passkeys rely on a unique identifier to associate them with a user. This is typically a phone number or email address. Descope offers an autofill feature that will allow the user to select their Passkeys that exists on the associated domain, without having to type it in.
+
+### Flow Actions
+
+When using Passkeys, the following actions are available:
+
+- **Update User / Passkeys** - Updates the user's information after Passkey authentication.
+- **Sign In / Passkeys** - Authenticates existing user with a Passkey; will fail if user does not exist.
+- **Sign Up or In / Passkeys** - Registers or authenticates the user with a Passkey.
+- **Sign Up / Passkeys** - Registers a new user with a Passkey; will fail if user already exists.
+
+Each of these actions supports standard error handling, including scenarios where a user cancels the passkey prompt (e.g., closing the authentication window or dismissing the biometric dialog). In these cases, an "authentication aborted" error is exposed and can be handled as part of your flow logic.
+
+#### How to Use Passkeys Actions
+
+To learn more about Actions in general, you can refer to our [guide](/flows/actions) on them.
+
+These actions are straightforward and can be integrated into your application like any other Action.
+
+This is an example of using the Authenticate with Passkey action in a flow:
+
+#### Restrict Types of Passkeys
+
+When using Passkeys, you as the Descoper can restrict the types of Passkeys allowed for the user to sign up or in.
+
+- **External Passkeys** - Passkeys stored on other devices that are shared via security keys or mobile phones over Bluetooth.
+- **Platform Passkeys** - Passkeys that are stored on the local device or profile of the user.
+
+You can control this restriction in the dropdown here, underneath the Passkey flow actions:
+
+#### Allow Passkeys Without User Verification
+
+Enabling this will allow your users to authenticate with passkeys, without using biometrics or by using a security key without a PIN.
+
+### Check if Device Supports WebAuthn
+
+Before allowing a user to authenticate with passkeys, you may want to check if the user's device supports WebAuthn, and have them authenticate with a different method if not. You can use the `device.webAuthnSupport` key within a condition to check this.
+
+### Error Handling
+
+Error handling is handled like any other action. You can refer to our [Flow Error Handling](/handling-flow-errors/customizing-flow-errors) guide for more details.

@@ -1,0 +1,54 @@
+---
+title: "nOTP Authentication"
+description: "nOTP allows users to log in via WhatsApp with just a single click, eliminating the need for codes, usernames, and typing."
+---
+
+# nOTP Authentication
+
+nOTP (no-tee-pee) allows users to log in via WhatsApp with just a single click, eliminating the need for codes, usernames, and typing.
+
+Unlike traditional OTP methods, nOTP doesn't require the company to connect to email servers or SMS providers, which can significantly reduce costs as it scales with the number of users.
+
+Try out nOTP for yourself, at [nOTP Guru](https://notp.guru/)!
+
+## How does it work?
+
+This chart explains the authentication process:
+
+## nOTP with Flows
+
+This guide will walk you through integrating nOTP based authentication into your Descope Flows. With just a single click, nOTP allows your users can log in via WhatsApp, eliminating the need for codes, usernames, and typing.
+
+### Flow Actions
+
+When using nOTP, you have the standard actions for most authentication methods available.
+
+- **Update User / nOTP** - Will merge nOTP identity to an existing user
+- **Sign In / nOTP** - Signs the user in, but if the user doesn't exist it will fail.
+- **Sign Up or In / nOTP** - Signs the user in, and if user doesn't exist it will automatically sign them up
+- **Sign Up / nOTP** - Signs the user up, but will not work if user already exists
+
+### How to Use nOTP Actions
+
+To learn more about Actions in general, you can refer to our [guide](/flows/actions) on them.
+
+Most of these actions are pretty simple, and you can drop them in your application like any other Action.
+
+This is an example of using the Sign Up or In action in a flow:
+
+When using nOTP, it's important to take note of a few things:
+
+- nOTP verification should be take place during the last steps of the flow.
+- The link that is being sent is not an authentication link.
+
+### Flow Screens
+
+nOTP has only a few actions that can be used in a flow.
+
+They are the WhatsApp button, as well as the nOTP QR Code image.
+
+If you wish to include the QR code in your own custom screen to sign in with Whatsapp with, you can use the nOTP QR Code image component in any screen.
+
+### Error Handling
+
+Error handling is handled like any other action. You can refer to our [Flow Error Handling](/handling-flow-errors/customizing-flow-errors) guide for more details.

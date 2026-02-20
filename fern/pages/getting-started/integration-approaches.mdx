@@ -1,0 +1,65 @@
+---
+title: "Integration Approaches"
+description: "Compare the different ways to integrate Descope into your application, including Flows, Client SDKs, and Backend SDKs."
+---
+
+# Integration Approaches
+
+With Descope, there are many ways you can integrate our services into your application.
+
+The most common and recommended way is with [Descope Flows](/flows), however this page will help outline the Pros vs Cons of every single integration approach.
+
+## Integration Approaches
+
+There are three common ways to integrate the Descope service into your application. Below is a comparison of the different integration approaches and when to use them.
+
+| | App Client to Descope with Flows | App Client to Descope (Client SDK, No Flows) | App Server to Descope (Backend SDK) |
+| --- | --- | --- | --- |
+| **Details** | Create authentication flows and screens using Descope's drag-and-drop visual editor. We strongly recommend using this approach to integrate Descope into your application. | Integrate your application client to individual authentication methods supported by Descope. | Integrate your application server with the Descope service. |
+| **Signup/Login Screens** | Descope visual screen editor | Build on your own | Build on your own |
+| **Authentication flow** | Descope visual workflow | Build on your own | Build on your own |
+| **Session Management** | Handled by Descope Client SDK | Handled by Descope Client SDK | Build on your own |
+| **Device Fingerprinting & User Risk** | Descope risk-based workflows | Not available | Not available |
+| **When to use?** | Choose this approach to go live with Descope in the fastest and easiest manner. Design authentication flows and screens directly in the Descope console. Deploy your app with a few lines of code. | Choose this approach if you want to build authentication flows and screens on your own, but want to use the Descope SDK for session management. Descope Flows will not work with this approach. | Choose this approach if you want to handle all frontend flows and logic - including session management - on your own. Descope Flows will not work with this approach. |
+| **Getting Started** | [Descope Flows](/getting-started/overview) | [Client Guides](/sdks/client-sdk) | [Backend Guides](/sdks/backend-sdk) |
+
+## SDK Overview
+
+Descope offers both client and backend SDKs for many languages and frameworks. There are three ways to integrate the Descope service with your application. Based on your chosen approach, you will use only backend SDK or both client and backend SDK.
+
+The [quick start guide](/getting-started/overview) covers the most common and recommended integration approach.
+
+The SDK guides cover the other approaches. Below is a quick summary of all the supported SDKs.
+
+### Descope Client SDKs
+
+If you decide to integrate using either App Client to Descope with Flows or App Client to Descope (Client SDK, No Flows), then Descope Client SDK is used.
+
+If you decide to use App Client to Descope with Flows App, the Descope Client SDK is used to trigger different authentication flows. This is documented in the [Quick Start Guide](/getting-started/overview).
+
+If you decide to use App Client to Descope (Client SDK, No Flows) for integrating with Descope, Descope Client SDK can be used to integrate with any of the authentication methods supported.
+
+| SDK | Github Link |
+| --- | --- |
+| Web-JS SDK | [Repo](https://github.com/descope/descope-js/tree/main/packages/sdks/web-js-sdk) |
+| React SDK | [Repo](https://github.com/descope/descope-js/tree/main/packages/sdks/react-sdk) |
+| Vue SDK | [Repo](https://github.com/descope/descope-js/tree/main/packages/sdks/vue-sdk) |
+| Web Component SDK | [Repo](https://github.com/descope/descope-js/tree/main/packages/sdks/web-component) |
+| Swift SDK | [Repo](https://github.com/descope/descope-swift) |
+| Flutter SDK | [Repo](https://github.com/descope/flutter-sdk) |
+| React Native SDK | [Repo](https://github.com/descope/descope-react-native) |
+| Kotlin SDK | [Repo](https://github.com/descope/descope-kotlin) |
+
+### Descope Backend SDKs
+
+Descope Backend SDKs are most commonly used for JWT validation after the user authenticates with Descope. If you are using Descope Client SDK for integration App Client to Descope with Flows or App Client to Descope (Client SDK, No Flows), then the only purpose of using the Backend SDK is for JWT validation as shown in the [Quick Start Guide](/getting-started/overview).
+
+In case you chose App Server to Descope (Backend SDK) then the backend SDK will be your main point of integration for all authentication calls for different authentication methods. The SDK documentation for each SDK will demonstrate how to implement authentication methods like magic link, OTP etc using approach 3.
+
+| SDK | Github Link |
+| --- | --- |
+| Python SDK | [https://github.com/descope/python-sdk](https://github.com/descope/python-sdk) |
+| Go SDK | [https://github.com/descope/go-sdk](https://github.com/descope/go-sdk) |
+| Node SDK | [https://github.com/descope/node-sdk](https://github.com/descope/node-sdk) |
+| PHP SDK | [https://github.com/descope/descope-php](https://github.com/descope/descope-php) |
+| Java SDK | [https://github.com/descope/descope-java](https://github.com/descope/descope-java) |

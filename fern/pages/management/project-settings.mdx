@@ -1,0 +1,177 @@
+---
+title: "Project Settings"
+description: "Configure and customize settings for your Descope project including security, sessions, JWT templates, and more."
+---
+
+# Project Settings
+
+This guide covers all the customizable settings for your Descope project. Configure these settings on the [Project Settings page](https://app.descope.com/settings/project) of the Descope Console.
+
+## Project Creation
+
+When you create a new Descope Project, you can configure the following settings:
+
+- Project Configuration: Choose whether or not to clone the configurations of an existing project in the same company. This will not clone user data.
+- Environment Settings: Choose whether or not the project has the `production` tag. This is meant primarily to be an internal identifier, but [Static OTP for Test Users](/management/project-settings#test-users) will be disabled in `production` tagged projects. You can also add additional custom tags to the project, discussed in the General section below.
+- Region: We support [multi-region data residency](/management/project-settings/multi-regional). The region (US or EU) is selected during the project creation and cannot be changed after the project has been created.
+- Project Name: Name of your project. Can be modified later.
+
+The `production` tag is meant primarily to be an internal identifier, but [Static OTP for Test Users](/management/project-settings#test-users) will be disabled in projects with the tag.
+
+Once a Descope Project has been created, you can edit the following settings from the [Project Settings page](https://app.descope.com/settings/project) of the Descope Console.
+
+## General Settings
+
+Under the General tab on the [Project Settings page](https://app.descope.com/settings/project), you can configure the following:
+
+### General
+
+You can modify the Project Name and Environment Settings previously set during Project Creation.
+
+You can add custom descriptive tags to projects. These are maintained on a company level, allowing you to use the same tags across different projects in the same company.
+
+This can be used to give [granular access](/management/company-settings#descoper-roles) to Descopers based on tags associated with projects in the company.
+
+Additionally, you can configure the URL of your application, and configure a [custom domain](/deployment/custom-domain).
+
+### Security
+
+#### Approved Domains
+
+Configure domains allowed for redirect and verification URLs across authentication methods. Leaving this empty disables validation and creates security vulnerabilities.
+
+- Mobile App Schemes: For custom schemes like `descopewebauth://redirect`, enter the identifier (e.g., `redirect`) to enable secure mobile authentication flows.
+- Web Domains: Enter domain only, without protocol (e.g., `example.com` not `https://example.com`)
+
+All redirect URIs are validated against this trusted domain list to maintain security.
+
+[Federated App](/identity-federation/applications) callback URLs are restricted according to this approved domains list. Approved [Inbound App](/identity-federation/inbound-apps) callback URLs are defined in the [Inbound App's settings](/identity-federation/inbound-apps/creating-inbound-apps#connection-information).
+
+#### Federated Apps
+
+Define the default access to [Federated Apps](/identity-federation/applications) for new users.
+
+#### Signing Keys
+
+Here you can view, manage, and [rotate JWKs](/additional-security-features-in-descope/jwk-rotation), keys used for verification of JWTs by the Authorization Server.
+
+### Sign Ups and User Invitations
+
+#### Sign Up
+
+Check Block self-registration sign up to restrict new user sign up.
+
+With this setting enabled, users can only sign in if they have been previously [invited to your project](/management/user-management/invite-users) or by using [SSO](/auth-methods/sso) to sign in.
+
+#### User Invitations
+
+This is where you can define how invitations are sent to users and customize the invitations.
+
+User Invitation Redirect URL:
+
+This URL is included in the invite email/SMS sent to the end user. It is typically the login or sign-up page of the application.
+
+Add a Magic Link token to the Invitation Link:
+
+For a smoother authentication experience, add a Magic Link to your user's invitation email/SMS, so that upon clicking - only verification is needed. You can also define the token expiration time here. To handle a Magic Link token in the flow, refer to the [Verify Token guide](/flows/actions/verify-token).
+
+Invitation Sending Methods:
+
+Choose to send the invitation via Email and/or Text Message (SMS). For both options, you can configure the messaging connector to use, as well as the template. For more details on configuring messaging templates, refer to our [messaging templates guide](/management/messaging-templates).
+
+### Test Users
+
+Define a regex pattern to match Login IDs during sign-up. Users with matching Login IDs are automatically marked as test users. Here, you can also configure a Static OTP Code to be used for the test users' verifiers (email and phone).
+
+For complete setup instructions and advanced configuration options, see the [Test Users Guide](/deployment/test-users#dynamic-test-user-creation).
+
+### Project Management
+
+You can manage the cloning, export, and import of projects within this section of Project Settings.
+
+Typically, environments for development, staging, and production are considered separate projects in Descope. Each project can have its own settings, as well as its own users and permissions.
+
+For details, review our dedicated guide on [Managing Environments](/deployment/managing-environments).
+
+## Session Management
+
+Under the Session Management tab on the [Project Settings page](https://app.descope.com/settings/project), you can configure the following:
+
+Session management can also be overridden at a tenant level. More information about tenant level session management can be found [here](/management/tenant-management/tenant#session-management).
+
+### Token Format
+
+Here you can assign the JWT Templates that JWTs generated by this project will use. Both User and Access Key JWT Templates can be assigned here.
+
+Refer to the JWT Templates Settings documentation to learn how to configure JWT Templates.
+
+### Token Expiration
+
+Define default expiration times for different tokens used for authentication.
+
+#### Refresh Token Timeout
+
+Expiry time for the refresh token, after which the user must log in again.
+
+You can override the default refresh duration during a flow using the `Custom Claims` action.
+
+#### Refresh Token Rotation
+
+Configuring Refresh Token Rotation is a pro+ tier feature.
+
+When enabled, every time the user refreshes their session token (using the refresh token) - the refresh token is also updated to a new one. This method is considered a more secure approach.
+
+To learn more, check out our [Refresh Token Rotation guide](/additional-security-features-in-descope/refresh-token-rotation).
+
+#### Session Token Timeout
+
+Expiry time of the session token, used for accessing the application's resources. Value needs to be at least 3 minutes and can't be longer than the Refresh Token Timeout.
+
+#### Step Up Token Timeout
+
+Expiry time for the Step Up token, after which the step up token will not be valid, and the user will automatically go back to the Session token.
+
+#### Trusted Device Token Timeout
+
+Expiry time of the trusted device token. Value needs to be at least 3 minutes.
+
+#### Access Key Session Token Timeout
+
+Expiry time of the access key session token. Value needs to be at least 3 minutes and can't be longer than 1 month.
+
+### Session Inactivity
+
+Session inactivity detects idle sessions and closes them on behalf of the user to protect sensitive information. An idle session occurs when there is no user activity within the system for the specified duration.
+
+When session inactivity is enabled, client SDKs must periodically refresh the session to prevent it from expiring while the user is still active. To support this efficiently, when the app returns to the foreground and on resume, the SDK refreshes the session if it expired. If the refresh token has expired while the app was in the background, the user will be required to authenticate again.
+
+When session inactivity is enabled, the refresh heartbeat (a periodic background refresh that keeps an active session alive) is scheduled at 10% of the configured session inactivity timeout. When session inactivity is disabled (the default behavior), the refresh is instead based on the length of the session timeout.
+
+### Token Response Methods
+
+Configure how tokens are managed by the Descope SDKs. For both the refresh and session token, you can choose to Manage in response body or Manage in cookies.
+
+Refer to our [Session Token Management Guide](/security-best-practices/session-token-storage#session-token-management) for best practices.
+
+### Session Migration (Beta)
+
+Enable seamless migration of existing user sessions from another vendor to Descope. Refer to our [Session Migration doc](/migration/session-migration) for more details.
+
+## JWT Templates
+
+Under the JWT Templates tab on the [Project Settings page](https://app.descope.com/settings/project), you can configure JWT Templates for User and Access Tokens. Refer to our [JWT Templates doc](/management/jwt-templates) for more details.
+
+## Lists
+
+A List is a project-level object containing a reusable collection of values such as IP addresses, CIDR ranges, phone numbers, email domains, or countries that you can reference directly in flow conditions.
+
+Supported List Types
+
+Descope applies specific matching logic based on the list type:
+
+- IPs/CIDR: Matches exact IPs or checks if a user IP falls within a CIDR range
+- Text: Exact string matching for items like email domains or usernames
+
+Navigate to Lists in the [Project Settings page](https://app.descope.com/settings/project/lists) to create and manage lists. Lists can be updated via the Console or managed using CI/CD tools like Terraform.
+
+For a practical implementation example, see our guide on [Blocking Users by IP Address](/flows/use-cases/block-users-by-ip-address).

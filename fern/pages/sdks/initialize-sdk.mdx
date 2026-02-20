@@ -1,0 +1,61 @@
+---
+title: "Initialize SDK"
+description: "Learn how to install and initialize Descope Client SDKs in your application."
+---
+
+# Initialize SDK
+
+## Client SDK
+
+### Install SDK
+
+Install the Descope SDK for your framework:
+
+```bash
+npm i --save @descope/react-sdk
+```
+
+### Import and initialize SDK
+
+For more information about the `baseUrl`, `baseStaticUrl`, and `baseCdnUrl` parameters, refer to the [Base URL Configuration](/sdks/descope-components#base-url-configuration) section.
+
+Parameters:
+
+- `keepLastAuthenticatedUserAfterLogout`: Controls whether user info is kept after logout. Disabled by default. Set to `true` to store user data on logout.
+- `storeLastAuthenticatedUser`: Determines if the last authenticated user's info is saved in localStorage. Enabled by default and accessible via `getUser()`. Set to `false` to disable this behavior.
+- `sessionTokenViaCookie`: Controls whether the session token is stored in a cookie instead of localStorage. If `persistTokens` is true, then by default, the token is stored in localStorage. Set this to `true` to store the token in a JS cookie instead.
+- `autoRefresh`: Controls whether the session is automatically refreshed when the token is expired. Enabled by default. Set to `false` to disable automatic refresh of the session.
+- `persistTokens`: Controls whether session tokens are stored in browser localStorage. Enabled by default and accessible via `getToken()`. Set to `false` to avoid client-side storage of tokens to reduce XSS risk.
+- `baseCdnUrl`: Custom domain to override the base URL used to load external script assets (e.g., SDKs or widgets) dynamically at runtime.
+- `baseStaticUrl`: Custom domain to override the base URL that is used to fetch static files.
+- `baseUrl`: Custom domain that must be configured to manage token response in cookies. This makes sure every request to our service is through your custom domain, preventing accidental domain blockages.
+
+```jsx
+import { AuthProvider } from '@descope/react-sdk'
+import { Descope, useDescope } from '@descope/react-sdk'
+
+const AppRoot = () => {
+	return (
+      <AuthProvider
+          projectId="__ProjectID__"
+          baseUrl="https://auth.app.example.com"
+          baseCdnUrl="https://assets.app.example.com"
+          persistTokens={true}
+          autoRefresh={true}
+          sessionTokenViaCookie={false}
+          storeLastAuthenticatedUser={true}
+          keepLastAuthenticatedUserAfterLogout={false}
+        >
+        <App />
+      </AuthProvider>
+	);
+};
+```
+
+### OIDC Configuration
+
+If you're using the SDK as an OIDC client with [Federated Apps](https://docs.descope.com/identity-federation/applications), you can initialize the `oidcConfig` parameter with the following items:
+
+- `scope`: This is a string of the scopes that the OIDC client will request from Descope. This should be one string value with spaces in between each scope. The default scopes are: `'openid email roles descope.custom_claims offline_access'`
+- `redirectUri`: This is the url that will be redirected to if the user is unauthenticated. The default redirect URI will be used if not provided.
+- `applicationId`: This is the application id, that can be found within the settings of your [Federated Application](https://app.descope.com/applications)

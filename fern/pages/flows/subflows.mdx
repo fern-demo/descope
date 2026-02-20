@@ -1,0 +1,62 @@
+---
+title: "Subflows"
+description: "Learn about Descope Subflows, a way to reuse flows within other flows to promote modularity in your authentication journeys."
+---
+
+Descope Subflows are a way of reusing a flow within another flow. Subflows can be used in scenarios where a user needs to create a custom flow utilizing multiple flows. Any flow can be used within a subflow. This means that any flow ('subflow') can be added to another flow ('main flow') and be a part of its logic.
+
+This overview of Descope Subflows will cover creation, editing and managing subflows using our flow builder.
+
+Further details about flow builder shortcuts, custom flows, disabling flows, and exporting/importing flows can be found under [Managing Flows](/flows/manage-flows).
+
+## Managing Descope Subflows
+
+### View a Subflow
+
+When subflows are used, they are referenced in the "Used In" column of the main flow using it.
+
+### Create a Subflow
+
+Subflows can be utilized in flows which are created from scratch as well as those derived from a flow template. Open the flow builder of the selected flow, click on the `+` button at the top right. You will then select `Flow` option from where you choose a flow from the library.
+
+All available flows from "Your Flows" appear in this list. The only flow that doesn't appear is the current flow itself.
+
+A new subflow step type is added, having aggregated multi-steps view. By default, it will appear in "collapse" mode. You click on each step to expand them.
+
+In order to access the subflow, just double click on the subflow component, a new tab opens right next to the main flow in use.
+
+Once the subflow placement in the main flow is completed, save the flow and run it to test its working.
+
+One thing to note is that you can add flows inside a subflow as well. All the flows will then appear as multiple tabs in the flow builder for easy access.
+
+Additionally, any output of the subflow which is not handled, as well as any end step, becomes an output of the subflow's step in the main flow. This will further require handling (linking) in the main flow.
+
+Unlike a regular end that returns a JWT, when in subflow, the flow will just `continue` to the next step without generating a JWT token.
+
+Just like in a regular flow, context such as form inputs, connector responses, and scriptlet outputs is still passed along to these subflows, where it can be further utilized.
+
+### Edit a Subflow
+
+A subflow step can be modified by clicking onto the pencil icon to edit. Once clicked, a new tab opens in the flow builder of the selected subflow. The user will edit this subflow like any other regular flow.
+
+Additionally, when a flow has been edited, an asterisk appears right next to the subflow name on the tab. This indicates your unsaved work. Make sure to save your changes. You can work on the main flow concurrently, even if the subflows are in progress.
+
+Since you are editing the subflow, you will be able to open it in the same flow builder. This option is not limited to one subflow per main flow, but any subflow you wish to view/edit.
+
+### Pass inputs to a subflow
+
+When a subflow is added to a main flow, the subflow can be passed inputs from the main flow.
+
+Subflow inputs are defined in the same way as [flow outputs](/flows/management-flows#flow-outputs-with-end-action) — by mapping a key to a value or context-derived data from the parent flow. Each key you define becomes available inside the subflow.
+
+To configure inputs for a subflow, click the gear icon on the subflow component in the main flow. In the subflow input settings, define the keys and map them to the desired values.
+
+You can reference the passed inputs using the `{{subflowInput.key}}` syntax.
+
+### Save a Subflow
+
+Saving operation is done per flow. While navigating outside the flow builder, all the flows will show an asterisk symbol as mentioned in the above section. These indicate all current open flows.
+
+### Delete a Subflow
+
+You get an option to delete a flow being used in other flows. Simply click on the 3 dots and select `Delete` from the action menu. If this flow was reused in other flows, you will see a warning dialog box with list of flow names where the deleted flow is being used. Once confirmed by providing flow name, your selected flow is deleted.

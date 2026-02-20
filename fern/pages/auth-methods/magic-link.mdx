@@ -1,0 +1,47 @@
+---
+title: "Magic Link"
+description: "A magic link is a single-use link sent to the user for authentication that validates their identity via email or SMS."
+---
+
+# Magic Link
+
+A magic link is a single-use link sent to the user for authentication (sign-up or sign-in) that validates their identity. The Descope service can send magic links via email or SMS texts.
+
+The browser tab that is opened after clicking the magic link gets the authenticated session cookies. For example, consider a user that starts the login process on a laptop browser and gets a magic link delivered to their email inbox. When they click the email link, a new browser tab will open and they will be logged in on the new tab.
+
+For a full list of customizable settings, see [Magic Link Settings](/auth-methods/magic-link/settings).
+
+<Note>
+Magic Link starts the session in a new tab after polling completes. If you wish to start the user session in the existing tab, check out [Enchanted Link](/auth-methods/enchanted-link) instead.
+</Note>
+
+## Magic Link with Flows
+
+This guide will walk you through integrating magic link based authentication into your Descope Flows. Magic Links allow your users to authenticate with a single click of a button, sent directly to their email address or phone number.
+
+### Flow Actions
+
+When using Magic Link, you have the standard actions for most authentication methods available.
+
+- **Update User / Magic Link** - Will merge Magic Link identity to an existing user
+- **Sign In / Magic Link** - Signs the user in, but if the user doesn't exist it will fail.
+- **Sign Up or In / Magic Link** - Signs the user in, and if user doesn't exist it will automatically sign them up
+- **Sign Up / Magic Link** - Signs the user up, but will not work if user already exists
+
+### How to Use Magic Link Actions
+
+To learn more about Actions in general, you can refer to our [guide](/flows/actions) on them.
+
+Most of these actions are pretty simple, and you can drop them in your application like any other Action.
+
+This is an example of using the Sign Up or In action in a flow:
+
+### Flow Screens
+
+When using Magic Link, there will typically be a screen present for polling, with a horizontal scrolling sidebar, as part of the actions listed above. All you need to do to use magic links, is to connect the actions to a screen that has a Custom Login ID, Email, or Phone input.
+
+You can determine where the user started the flow using the context key `userAgent`, which can be utilized in other conditions or screens.
+
+### Error Handling
+
+Error handling is handled like any other action. You can refer to our [Flow Error Handling](/handling-flow-errors/customizing-flow-errors) guide for more details.

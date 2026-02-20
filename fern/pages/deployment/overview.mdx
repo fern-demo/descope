@@ -1,0 +1,88 @@
+---
+title: "Deploy to Production"
+description: "Key considerations and steps for deploying Descope in a production environment."
+---
+
+# Deploy to Production
+
+This document outlines the key considerations and steps for deploying Descope in a production environment.
+
+## Pre Deployment Checklist - Project Level
+
+This section of the pre-deployment checklist covers configurations that should be done at the Descope project level.
+
+### 1. Set Up Custom Domain
+
+Configure your custom domain, including creating a DNS record, updating base & base static url in your code, etc. For more details on how to set up a custom domain, check out our [custom domain guide](/deployment/custom-domain).
+
+### 2. Configure Approved Domains
+
+In project settings, set up your list of approved domains that are allowed for redirect. If the value is left empty, the application will not perform validation, which could allow malicious actors to exploit vulnerabilities in your application. For more details on how to set up approved domains, refer to [this doc](/management/project-settings#approved-domains).
+
+### 3. Configure SMS/Email Messaging Connectors
+
+Descope provides the first 100 SMS messages and used for authentication messages per month. In order to prevent authentication issues when this limit is reached, it is critical to set up [messaging connectors](/connectors/connector-configuration-guides/messaging) before deploying to production. Additionally, setting up messaging connectors for both SMS messages and emails allows you to create [custom messaging templates](/flows/actions/email-sms-templates-in-flows) with your own branding.
+
+### 4. Disable Static OTP Codes
+
+If you have enabled [static OTP codes](/deployment/test-users#test-user-verifiers) for your test users, disable them before deploying to production to prevent unauthorized access using test credentials.
+
+If you must have static OTP enabled in production for mobile review purposes, you should track audit events for usage of static OTP to prevent malicious users from authenticating with it.
+
+### 5. Configure Custom OAuth Providers
+
+Descope comes pre-configured with a default Descope authentication account for each OAuth provider to make developing and testing easier. We also provide the first 100 OAuth logins per month across all default providers for testing.
+
+However, you cannot customize the OAuth sign-in page with your branding when using the default provider, nor can you use the default provider in production.
+
+Therefore, it's important to make sure to [set up custom providers](/auth-methods/oauth/providers) to use in your production environment.
+
+### 6. Configure Your Cookie Policy
+
+Configure your cookie policy, as described in our [cross-site cookie policy guide](/security-best-practices/crossite-cookies), to ensure cookies are handled the best way for your use case.
+
+### 7. Block Self-Registration Sign Up
+
+[Block user sign up](/management/project-settings#sign-up) if your application wants to restrict users from creating accounts on their own. Instead, users will be able to sign in only after they have been invited, or if they are part of a domain that has [self-registration enabled on the tenant level](/management/tenant-management/tenant#email-domain).
+
+### 8. Configure Audit Log Streaming
+
+Descope stores audit history for a limited time of 30 days. If you wish you have access to audits for an extended period, we offer [connectors](/connectors/connector-configuration-guides/analytics) to replicate the audit trail. We offer an [audit webhook connector](/connectors/connector-configuration-guides/network/audit-webhook) to send audit events to your own api, as well as audit streaming connectors, like [Sumo Logic](/connectors/connector-configuration-guides/audit-and-troubleshooting/sumologic), [Datadog](/connectors/connector-configuration-guides/audit-and-troubleshooting/datadog), [AWS S3](/connectors/connector-configuration-guides/audit-and-troubleshooting/aws-s3), and more, to collect logs and analytics.
+
+### 9. Create Production Project
+
+Typically, you want to have separate Descope projects for your development, staging, and production environments. To learn how to clone your development project and set up additional environments, check out our [managing environments doc](/deployment/managing-environments).
+
+### 10. Review Your Access & Management Keys
+
+If you are utilizing [access keys](/management/access-keys) or [management keys](/management/overview#management-keys), make sure that you use the expiry mechanism and rotate the keys regularly. Consider limiting the scopes of your keys by setting permitted IPs and roles.
+
+### 11. Disable Descope Components Not In Use
+
+When you are not actively using a Flow or an authentication method in Descope, you can disable it from the Console.
+
+To disable a flow, navigate to the [Flows tab](https://app.descope.com/flows) of the Descope console, and select disable next to the relevant flow.
+
+To block public access to an authentication method not in use, navigate to [Authentication Methods](https://app.descope.com/settings/authentication) in the Descope Console, and toggle off `Enable method in API and SDK` at the top of the settings menu for each method you would like to disable. The authentication method will still be accessible using Flows or by using a valid management key.
+
+### 12. Preventing User Enumeration
+
+Make sure your authentication flows do not leak information that could help attackers guess whether or not specific user accounts exist.
+
+To mitigate this risk, you can follow the steps in our [preventing user enumeration guide](/security-best-practices/preventing-user-enumeration).
+
+## Pre Deployment Checklist - Application Level
+
+This section of the pre-deployment checklist covers configurations that should be done at your application level.
+
+### 1. Remove Console Log Messages
+
+Make sure all console log messages are removed to ensure no critical information like emails or passwords is leaked. The `logger` component in Descope SDKs contains these messages and can be set to ignore the info logs.
+
+### 2. Limit API Calls
+
+To avoid hitting the API rate limit, ensure your app is optimized to make the least number of requests possible based on the need. Consider using Descope SDKs, which have a higher rate limit, to make requests wherever possible. To learn more about rate limits, refer to our [rate limit doc](/rate-limiting).
+
+### 3. Set Up Automated Testing
+
+Ensure that you have thoroughly tested all essential use cases of your application and integrations across all devices that your end users may utilize. We have guides for automated testing with [Cypress](/unit-testing/e2e-testing-guides/e2e-cypress) and [Playwright](/unit-testing/e2e-testing-guides/e2e-playwright).

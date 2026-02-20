@@ -1,0 +1,43 @@
+---
+title: "Flows"
+description: "Descope Flows are visual, drag-and-drop workflows designed to simplify the creation of user authentication journeys."
+---
+
+Descope Flows are visual, drag-and-drop workflows designed to simplify the creation of user authentication journeys. By abstracting complex authentication logic, Flows enable developers to build secure, customizable user journeys without writing any code.
+
+There are two types of flows in Descope:
+
+- **Management Flows**: Backend automation flows for administrative tasks, user management, and system integrations
+- **Interactive Flows**: User-facing authentication flows that handle login, registration, password reset, and other user interactions
+
+Unless stated otherwise, when we refer to "flows" in this documentation, we are referring to Interactive Flows. For more information on Management Flows, see [Management Flows](/flows/management-flows).
+
+## Why Use Flows?
+
+Flows provide several key advantages over traditional authentication implementation:
+
+- **Flexible Integration**: Works seamlessly with your existing tech stack
+- **Easy Maintenance**: Update logic without deploying code
+- **Consistent UX**: Maintain a uniform experience across your application
+- **Security First**: Built-in security best practices and automatic updates
+- **Rapid Development**: Build complex authentication sequences in minutes instead of weeks
+
+## Flow Components
+
+Flows are constructed using a drag-and-drop Flow Builder, where each flow comprises of the following interconnected components:
+
+- [Subflows](/flows/subflows): Reuse existing flows within new ones to promote modularity
+- [Conditions](/flows/conditions): Implement decision logic based on user attributes or behaviors
+- [Connectors](https://docs.descope.com/connectors): Integrate with 3rd party services to fetch or push information
+- [Actions](/flows/actions): Execute tasks like sending OTPs, verifying magic links, or updating user profiles
+- [Screens](/flows/screens): Design branded, responsive UI components for user interactions
+
+These components work together to define the logic and UI of your authentication processes.
+
+## Best Practices
+
+1. **Monitor Performance**: Track [flow completion rates and user behavior](https://docs.descope.com/management/project-settings/project-dashboard) and iterate on your flows accordingly
+2. **Test Thoroughly**: Use the [flow-runner](https://docs.descope.com/handling-flow-errors/troubleshooting-flows#flow-runner) to test all scenarios
+3. **Start Simple**: Begin with basic flows from our [flow library](/flows/flow-library), and gradually add complexity
+
+For detailed information about editing and managing flows, see [Managing Flows](/flows/manage-flows).

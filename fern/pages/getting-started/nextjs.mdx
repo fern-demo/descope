@@ -1,0 +1,183 @@
+---
+title: "Next.js Quickstart"
+description: "Learn how to integrate Descope authentication with your Next.js application using the Descope Next.js SDK."
+---
+
+# Next.js Quickstart
+
+This is a quickstart guide to help you integrate Descope with your Next.js application. Follow the steps below to get started.
+
+### Install NextJS SDK
+
+Install the SDK with the following command:
+
+```bash
+npm i --save @descope/nextjs-sdk
+```
+
+### Import and Wrap Application with AuthProvider
+
+Wrap the entire application with `AuthProvider`. You need your Project ID for this step, which you can find on the [project page](https://app.descope.com/settings/project) of your Descope console.
+
+You can also add the optional `baseUrl` parameter if you're utilizing a custom domain within your Descope project (e.g., `https://auth.company.com`).
+
+```tsx
+// app/layout.tsx
+import { AuthProvider } from '@descope/nextjs-sdk';
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+	return (
+		<AuthProvider projectId="__ProjectID__">
+			<html lang="en">
+				<body>{children}</body>
+			</html>
+		</AuthProvider>
+	);
+}
+```
+
+### Import Descope Functions and Add Flows Component
+
+In server-side rendering (SSR) frameworks like Next.js, all Descope components must be rendered on the client-side only.
+
+You can achieve this by dynamically importing our components and explicitly disabling server-side rendering (`ssr: false`).
+
+To trigger the Descope Flow, you will need to add this component. The screens you've customized in your Flow will appear here. You can also customize the component with the following:
+
+- `onSuccess` and `onError`: functions that execute when authentication succeeds or fails
+- `flowId`: ID of the flow you wish to use
+
+For the full list of component customization options, refer to our [Descope Components Doc.](/sdks/descope-components)
+
+```tsx
+// app/sign-in.tsx
+import { Descope } from '@descope/nextjs-sdk';
+
+const Page = () => {
+	return (
+		<Descope
+			flowId="sign-up-or-in"
+			onSuccess={(e) => console.log(e.detail.user)}
+			onError={(e) => console.log('Could not log in!')}
+		/>
+	);
+};
+```
+
+### Utilize the NextJS SDK Hooks and Functions
+
+Descope provides many different hooks to check if the user is authenticated, session is loading etc. You can use these to customize the user experience:
+
+- `sessionToken`: The JWT for the current session.
+- `useUser`: Returns information about the currently authenticated user.
+- `isSessionLoading`: Boolean for the loading state of the session. Can be used to display a "loading" message while the session is still loading.
+- `isAuthenticated`: Boolean for the authentication state of the current user session.
+
+```tsx
+// app/page.tsx
+'use client';
+
+import { useCallback } from 'react';
+import { useDescope, useSession, useUser } from '@descope/nextjs-sdk/client';
+
+const Page = () => {
+	const { isAuthenticated, isSessionLoading, sessionToken } = useSession();
+	const { user } = useUser();
+
+	if (isSessionLoading || isUserLoading) {
+		return <p>Loading...</p>;
+	}
+
+	if (isAuthenticated) {
+		return (
+			<>
+				<p>Hello {user.name}</p>
+			</>
+		);
+	}
+
+	return (
+		<>
+			<p>You are not logged in</p>
+		</>
+	);
+}
+```
+
+### Add Logout Functionality
+
+You can use the React `useCallback` hook to create your logout function.
+
+`useDescope()`: Returns further operations related to authentication including logout.
+
+```tsx
+// app/page.tsx
+'use client';
+
+import { useCallback } from 'react';
+import { useDescope, useSession, useUser } from '@descope/nextjs-sdk/client';
+
+const Page = () => {
+	const { isAuthenticated, isSessionLoading, sessionToken } = useSession();
+	const { user } = useUser();
+	const sdk = useDescope();
+
+	const handleLogout = useCallback(() => {
+		sdk.logout();
+	}, [sdk]);
+
+	if (isSessionLoading || isUserLoading) {
+		return <p>Loading...</p>;
+	}
+
+	if (isAuthenticated) {
+		return (
+			<>
+				<p>Hello {user.name}</p>
+				<button onClick={handleLogout}>Logout</button>
+			</>
+		);
+	}
+
+	return (
+		<>
+			<p>You are not logged in</p>
+		</>
+	);
+}
+```
+
+### Setting Up the Middleware
+
+You can use NextJS Middleware to require authentication for specific pages and routes in your application. The Descope SDK provides a middleware function that can be used to require authentication for your protected pages and routes.
+
+```typescript
+// app/middleware.ts
+import { authMiddleware } from '@descope/nextjs-sdk/server'
+
+export default authMiddleware({
+	projectId: '__ProjectID__',
+	redirectUrl?: string,
+	publicRoutes?: string[]
+})
+
+export const config = {
+	matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)']
+}
+```
+
+### Congratulations
+
+Now that you've got the authentication down, go focus on building out the rest of your app!
+
+---
+
+## Checkpoint
+
+Your application is now integrated with Descope. Please test with sign-up or sign-in use case.
+
+## Customize
+
+Now that you have the end-to-end application working, you can choose to configure and personalize many different areas of Descope, including your brand, style, custom user authentication journeys, etc. We recommend starting with customizing your user-facing screens, such as signup and login.
+
+[Customize your Flows](/flows)

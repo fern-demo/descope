@@ -1,0 +1,152 @@
+---
+title: "Vue.js Quickstart"
+description: "Learn how to integrate Descope authentication with your Vue.js application using the Descope Vue SDK."
+---
+
+# Vue.js Quickstart
+
+This is a quickstart guide to help you integrate Descope with your Vue.js application. Follow the steps below to get started.
+
+### Install Frontend SDK
+
+Install the SDK with the following command:
+
+```bash
+npm i --save @descope/vue-sdk
+```
+
+### Add Vue SDK to your Application
+
+Start by importing Descope and add the Vue SDK to your application. You will need your Project ID from [Project Settings](https://app.descope.com/settings/project) in the Descope Console.
+
+You can also add the optional `baseUrl` parameter if you're utilizing a custom domain within your Descope project (e.g., `https://auth.company.com`).
+
+```javascript
+// App.vue
+import { createApp } from "vue";
+import App from "@/App.vue";
+import router from "./router";
+import descope, { getSdk } from "@descope/vue-sdk";
+
+const app = createApp(App);
+app.use(router);
+
+app.use(descope, {
+  projectId: '__ProjectID__',
+  baseUrl: "<base url>", // Optional
+});
+
+const sdk = getSdk();
+sdk?.onSessionTokenChange((newSession) => {
+  // here you can implement custom logic when the session is changing
+});
+
+app.mount("#app");
+```
+
+### Use the SDK to Render a Specific Flow
+
+To trigger the Descope Flow, you will need to add this component. The screens you've customized in your Flow will appear here. You can also customize the component with the following:
+
+- `@success` and `@error`: functions that execute when authentication succeeds or fails
+- `flowId`: ID of the flow you wish to use
+
+For the full list of component customization options, refer to our [Descope Components Doc](/sdks/descope-components).
+
+```vue
+<!-- Login.vue -->
+<template>
+  <div class="wrapper">
+    <p v-if="isLoading">Loading...</p>
+    <div v-else-if="isAuthenticated">
+      <h1>You are authenticated</h1>
+    </div>
+    <Descope
+      v-else
+      :flowId="sign-up-or-in"
+      @error="handleError"
+      @success="handleSuccess"
+      :errorTransformer="errorTransformer"
+    />
+  </div>
+</template>
+
+<script setup>
+import { Descope, useSession } from "@descope/vue-sdk";
+const { isLoading, isAuthenticated } = useSession();
+
+const handleError = (e) => {
+  console.log("Got error", e);
+};
+
+const handleSuccess = (e) => {
+  console.log("Logged in", e);
+};
+
+const errorTransformer = (error) => {
+  const translationMap = {
+    SAMLStartFailed: "Failed to start SAML flow",
+  };
+  return translationMap[error.type] || error.text;
+};
+</script>
+```
+
+### Utilize the Vue SDK Hooks and Functions
+
+Descope provides many different hooks to check if the user is authenticated, session is loading etc. You can use these to customize the user experience:
+
+- `logout`: Logs out the currently authenticated user.
+- `useUser`: Returns information about the currently authenticated user.
+- `isSessionLoading`: Boolean for the loading state of the session. Can be used to display a "loading" message while the session is still loading.
+- `isAuthenticated`: Boolean for the authentication state of the current user session.
+
+```vue
+<!-- Home.vue -->
+<template>
+	<div v-if="isSessionLoading || isUserLoading">Loading ...</div>
+	<div v-else-if="isAuthenticated">
+		<div>Hello {{ user?.name }}</div>
+		<button @click="logout">Logout</button>
+	</div>
+	<div v-else>You are not logged in</div>
+</template>
+
+<script setup>
+import { useDescope, useSession, useUser } from '@descope/vue-sdk';
+
+const { isAuthenticated, isSessionLoading } = useSession();
+const { user, isUserLoading } = useUser();
+const { logout } = useDescope();
+</script>
+```
+
+### Pass Session Token to Server API
+
+Use `getSessionToken` to retrieve the session token, and pass it in the `Authorization` header of your API requests for server-side validation.
+
+```javascript
+import { getSessionToken } from '@descope/vue-sdk';
+
+export const fetchData = async () => {
+	const sessionToken = getSessionToken();
+	const res = await fetch('/path/to/server/api', {
+		headers: {
+			Authorization: `Bearer ${sessionToken}`
+		}
+	});
+	// ... use res
+};
+```
+
+---
+
+## Checkpoint
+
+Your application is now integrated with Descope. Please test with sign-up or sign-in use case.
+
+## Customize
+
+Now that you have the end-to-end application working, you can choose to configure and personalize many different areas of Descope, including your brand, style, custom user authentication journeys, etc. We recommend starting with customizing your user-facing screens, such as signup and login.
+
+[Customize your Flows](/flows)
