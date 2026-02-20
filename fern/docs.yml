@@ -210,8 +210,8 @@ navbar-links:
 
 colors:
   accent-primary:
-    dark: '#B08AFF'
-    light: '#5433A0'
+    dark: '#2DD4A8'
+    light: '#0D9488'
   background:
-    dark: '#0D0D12'
+    dark: '#0B1222'
     light: '#FFFFFF'

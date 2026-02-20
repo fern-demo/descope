@@ -8926,3 +8926,148 @@ paths:
               token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNjg4MDAwMDAwLCJleHAiOjE2ODgwMDM2MDB9.abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567
               maskedEmail: u***@example.com
               maskedPhone: +1-***-***-7890
+  /v1/mgmt/sso/idp/apps/load:
+    get:
+      x-fern-examples:
+        - response:
+            body:
+              apps:
+                - id: app-12345
+                  name: Corporate SSO Portal
+                  description: Single Sign-On portal for corporate employees
+                  enabled: true
+                  logo: https://cdn.descope.com/logos/corporate-sso.png
+                  appType: saml
+                  samlSettings:
+                    loginPageUrl: https://sso.corporate.com/login
+                    idpCert: MIIDdzCCAl+gAwIBAgIEbG9nby5jb20wDQYJKoZIhvcNAQELBQAw...
+                    useMetadataInfo: true
+                    metadataUrl: https://sso.corporate.com/metadata.xml
+                    entityId: https://sso.corporate.com/entity
+                    acsUrl: https://sso.corporate.com/acs
+                    certificate: MIIDdzCCAl+gAwIBAgIEbG9nby5jb20wDQYJKoZIhvcNAQELBQAw...
+                    attributeMapping:
+                      - name: email
+                        type: string
+                        value: userEmail
+                      - name: firstName
+                        type: string
+                        value: givenName
+                    groupsMapping:
+                      - name: department
+                        type: string
+                        filterType: equals
+                        value: engineering
+                        roles:
+                          - id: role-001
+                            name: Engineer
+                          - id: role-002
+                            name: Team Lead
+                    idpMetadataUrl: https://idp.corporate.com/metadata.xml
+                    idpEntityId: https://idp.corporate.com/entity
+                    idpSsoUrl: https://idp.corporate.com/sso
+                    acsAllowedCallbacks:
+                      - https://app.corporate.com/callback
+                      - https://portal.corporate.com/acs
+                    subjectNameIdType: persistent
+                    subjectNameIdFormat: urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress
+                    defaultRelayState: https://portal.corporate.com/home
+                    idpInitiatedUrl: https://idp.corporate.com/initiate
+                    forceAuthentication: true
+                    idpLogoutUrl: https://idp.corporate.com/logout
+                    logoutRedirectUrl: https://portal.corporate.com/logout-success
+                    errorRedirectURL: https://portal.corporate.com/error
+                  oidcSettings:
+                    loginPageUrl: https://oidc.corporate.com/login
+                    issuer: https://oidc.corporate.com
+                    discoveryUrl: https://oidc.corporate.com/.well-known/openid-configuration
+                    claims:
+                      - email
+                      - name
+                      - groups
+                    forceAuthentication: false
+                    jwtBearerSettings:
+                      issuers:
+                        https://issuer.corporate.com:
+                          jwksUri: https://issuer.corporate.com/.well-known/jwks.json
+                          signAlgorithm: RS256
+                          userInfoUri: https://issuer.corporate.com/userinfo
+                          externalIdFieldName: sub
+                      jwtBearerGrantTypeAudienceToUse: api://default
+                      jwtBearerGrantTypeScopeToUse: openid profile email
+                      jwtBearerGrantTypeCustomClaimsToUse: roles
+                    backChannelLogoutUrl: https://oidc.corporate.com/backchannel-logout
+                    customIdpInitiatedLoginPageUrl: https://oidc.corporate.com/custom-login
+                  customSettings:
+                    loginPageUrl: https://custom.corporate.com/login
+        - response:
+            body:
+              apps:
+                - id: app-12345
+                  name: Corporate SSO Portal
+                  description: Single Sign-On portal for corporate employees
+                  enabled: true
+                  logo: https://cdn.descope.com/logos/corporate-sso.png
+                  appType: saml
+                  samlSettings:
+                    loginPageUrl: https://sso.corporate.com/login
+                    idpCert: MIIDdzCCAl+gAwIBAgIEbG9nby5jb20wDQYJKoZIhvcNAQELBQAw...
+                    useMetadataInfo: true
+                    metadataUrl: https://sso.corporate.com/metadata.xml
+                    entityId: https://sso.corporate.com/entity
+                    acsUrl: https://sso.corporate.com/acs
+                    certificate: MIIDdzCCAl+gAwIBAgIEbG9nby5jb20wDQYJKoZIhvcNAQELBQAw...
+                    attributeMapping:
+                      - name: email
+                        type: string
+                        value: userEmail
+                      - name: firstName
+                        type: string
+                        value: givenName
+                    groupsMapping:
+                      - name: department
+                        type: string
+                        filterType: equals
+                        value: engineering
+                        roles:
+                          - id: role-001
+                            name: Engineer
+                          - id: role-002
+                            name: Team Lead
+                    idpMetadataUrl: https://idp.corporate.com/metadata.xml
+                    idpEntityId: https://idp.corporate.com/entity
+                    idpSsoUrl: https://idp.corporate.com/sso
+                    acsAllowedCallbacks:
+                      - https://app.corporate.com/callback
+                      - https://portal.corporate.com/acs
+                    subjectNameIdType: persistent
+                    subjectNameIdFormat: urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress
+                    defaultRelayState: https://portal.corporate.com/home
+                    idpInitiatedUrl: https://idp.corporate.com/initiate
+                    forceAuthentication: true
+                    idpLogoutUrl: https://idp.corporate.com/logout
+                    logoutRedirectUrl: https://portal.corporate.com/logout-success
+                    errorRedirectURL: https://portal.corporate.com/error
+                  oidcSettings:
+                    loginPageUrl: https://oidc.corporate.com/login
+                    issuer: https://oidc.corporate.com
+                    discoveryUrl: https://oidc.corporate.com/.well-known/openid-configuration
+                    claims:
+                      - email
+                      - name
+                      - groups
+                    forceAuthentication: false
+                    jwtBearerSettings:
+                      issuers:
+                        https://issuer.corporate.com:
+                          jwksUri: https://issuer.corporate.com/.well-known/jwks.json
+                          signAlgorithm: RS256
+                          userInfoUri: https://issuer.corporate.com/userinfo
+                          externalIdFieldName: sub
+                      jwtBearerGrantTypeAudienceToUse: api://default
+                      jwtBearerGrantTypeScopeToUse: openid profile email
+                      jwtBearerGrantTypeCustomClaimsToUse: roles
+                    backChannelLogoutUrl: https://oidc.corporate.com/backchannel-logout
+                    customIdpInitiatedLoginPageUrl: https://oidc.corporate.com/custom-login
+                  customSettings:
+                    loginPageUrl: https://custom.corporate.com/login
